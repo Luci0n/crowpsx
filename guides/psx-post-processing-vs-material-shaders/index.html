@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Unity PSX post-processing vs material shaders: when do you need both?</title><meta content="Learn which PS1-style effects belong on the camera and which need material shaders. Compare free CrowFX with CrowPSX for retro Unity games." name="description"/><meta content="#0b0d11" name="theme-color"/><meta content="index,follow" name="robots"/><link href="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" rel="canonical"/><meta content="article" property="og:type"/><meta content="Unity PSX post-processing vs material shaders: when do you need both?" property="og:title"/><meta content="Learn which PS1-style effects belong on the camera and which need material shaders. Compare free CrowFX with CrowPSX for retro Unity games." property="og:description"/><meta content="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" property="og:url"/><meta content="https://luci0n.github.io/crowpsx/assets/street.webp" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="/crowpsx/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/crowpsx/v2.css?v=8bd97ad2b5" rel="stylesheet"/><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "CrowPSX", "url": "https://luci0n.github.io/crowpsx", "publisher": {"@type": "Organization", "name": "CrowBite"}}, {"@context": "https://schema.org", "@type": "Article", "headline": "Unity PSX post-processing vs material shaders: when do you need both?", "description": "Learn which PS1-style effects belong on the camera and which need material shaders. Compare free CrowFX with CrowPSX for retro Unity games.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "CrowBite"}, "publisher": {"@type": "Organization", "name": "CrowBite"}, "mainEntityOfPage": "https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/", "image": "https://luci0n.github.io/crowpsx/assets/street.webp"}]</script><script defer="" src="/crowpsx/site.js?v=943fe0f135"></script><meta content="/crowpsx" name="site-base"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a aria-label="CrowPSX home" class="brand" href="/crowpsx/"><span class="brand-word">Crow<span>PSX</span></span><small>BY CROWBITE</small></a>
+<nav aria-label="Main navigation" class="site-nav">
+<a href="/crowpsx/#features">The suite</a>
+<a aria-current="page" href="/crowpsx/guides/">Field notes</a>
+<a href="/crowpsx/guides/psx-shaders-unity-comparison/">Compare</a>
+<a href="/crowpsx/docs/">Docs</a>
+</nav>
+<a class="button ghost" href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934">Asset Store <svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+</div>
+</header>
+
+<main id="main">
+<div class="article-head wrap">
+<a class="back" href="/crowpsx/guides/">← FIELD NOTES</a><p class="eyebrow accent" style="margin-top:24px">Rendering guide · 5 min read</p>
+<h1 class="display">A PSX filter or<br><span class="accent-text">a PSX world?</span></h1><p class="lead">Learn which PS1-style effects belong on the camera and which need material shaders. Compare free CrowFX with CrowPSX for retro Unity games.</p>
+<div class="byline"><span>By CrowBite, creator of CrowFX and CrowPSX</span><span aria-hidden="true">·</span><span><time datetime="2026-12-11">December 11, 2026</time></span></div>
+</div>
+<div class="article-layout wrap"><aside><nav aria-label="Guide sections"><p class="eyebrow" style="padding-left:12px">The guide</p><a href="#camera"><b>01</b>Camera effects</a><a href="#materials"><b>02</b>Material effects</a><a href="#choose"><b>03</b>Choose your stack</a><a href="#workflow"><b>04</b>Build a look</a></nav></aside>
+<article class="prose">
+<p>Many Unity retro games start with a camera effect that lowers the apparent resolution and limits the final image's colors. That may be all you need. But a camera filter alone cannot recreate the changing shape and texture interpolation of individual low-precision polygons. Knowing where an effect belongs saves time and avoids buying the wrong tool.</p>
+<h2 id="camera"><span class="accent-text">01</span> Camera post-processing</h2>
+<p>Post-processing operates on the rendered frame. It is a natural fit for virtual resolution, dithering, palette reduction, CRT display effects and analog video artifacts. It can be applied without replacing every material in a scene.</p>
+<p><a href="https://github.com/Luci0n/CrowFX-Unity-Image-Effects">CrowFX</a> is a free MIT-licensed camera-effects package for Unity, with these effects and an editable Look Library. Built-in is supported in Unity 2022.3 LTS and newer. Its URP 14–16 and HDRP 14+ adapters are experimental; read its <a href="https://github.com/Luci0n/CrowFX-Unity-Image-Effects/blob/main/Documentation/Pipelines.md">pipeline notes</a> before adopting them.</p>
+<h2 id="materials"><span class="accent-text">02</span> Geometry and material rendering</h2>
+<p>Vertex snapping changes where mesh vertices land. Affine texture mapping changes how UVs interpolate across triangles. Vertex lighting and stepped shading change how surfaces react to light. These are properties of the rendering process, not simply a color filter applied to the final frame.</p>
+<figure><img src="/crowpsx/assets/street.webp" alt="Actual CrowPSX demo scene with textured retro materials and lighting" decoding="async" loading="lazy"><figcaption>CrowPSX demo scene: a real example of material-based retro rendering, not a simulated before/after comparison.</figcaption></figure>
+<p><a href="/crowpsx/">CrowPSX</a> is the paid material and shader suite for Built-in and URP. It includes surface, foliage, terrain, particles, decals, a procedural skybox and batch material tools. HDRP is not supported. CrowPSX does not require CrowFX.</p>
+<h2 id="choose"><span class="accent-text">03</span> Which should you use?</h2>
+<ul><li><strong>Camera-only VHS or CRT footage:</strong> start with free CrowFX if your pipeline is supported.</li><li><strong>PS1-style geometry and textured polygons:</strong> start with CrowPSX or another material shader solution.</li><li><strong>A larger retro horror or exploration game:</strong> use material shaders for the world, then add a compatible camera stack if needed.</li><li><strong>HDRP:</strong> CrowPSX is not suitable; CrowFX's HDRP adapter is experimental.</li></ul>
+<p>Whether you need a paid suite depends on the number of materials and types of environments you need to maintain, rather than whether you like a particular retro image effect.</p>
+<h2 id="workflow"><span class="accent-text">04</span> A practical workflow</h2>
+<ol><li>Choose your render pipeline first and check <a href="/crowpsx/docs/render-pipelines/">CrowPSX compatibility</a>.</li><li>On a small scene with angled textured surfaces, evaluate snapping, affine warping and lighting in motion. See the <a href="/crowpsx/guides/ps1-look-unity/">material walkthrough</a>.</li><li>Add screen effects separately. If using both products, avoid layering aggressive material posterization over aggressive camera quantization without judging the result.</li><li>Test motion, transparency, and target hardware before applying changes across the project.</li></ol>
+<div class="article-next"><p class="eyebrow accent">Choose your next step</p><h3>Start free, or build a complete retro world.</h3><p><a href="https://github.com/Luci0n/CrowFX-Unity-Image-Effects">Download CrowFX (free) →</a></p><p><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934">Get CrowPSX on the Unity Asset Store →</a> · <a href="https://www.fab.com/listings/6b51db7e-d3c2-43a4-b55e-5afc7240f7ad">Find it on Fab →</a></p><p><a href="/crowpsx/guides/psx-shaders-unity-comparison/">Compare alternative PSX shaders →</a></p></div>
+</article></div></main>
+<footer class="site-footer wrap">
+<div class="top">
+<div><a class="brand" href="/crowpsx/"><span class="brand-word">Crow<span>PSX</span></span></a><p>Old-school character. Your creative control.</p></div>
+<nav aria-label="Footer">
+<a href="/crowpsx/guides/">Guides</a>
+<a href="/crowpsx/guides/psx-shaders-unity-comparison/">Shader comparison</a>
+<a href="/crowpsx/docs/">Documentation</a>
+<a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934">Asset Store ↗</a>
+</nav>
+</div>
+<p class="fine">© 2026 CrowBite. CrowPSX shaders for Unity.<br>Unity and PlayStation are trademarks of their respective owners. No affiliation or endorsement is implied.</p>
+</footer>
+</body>
+</html>
