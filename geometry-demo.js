@@ -1,99 +1,81 @@
-/* Illustrative WebGL demo; independent of the CrowPSX Unity package. */
+/* Educational software-rasterized geometry demo, independent of CrowPSX. */
 (() => {
   "use strict";
   const c = document.getElementById("psx-geometry-canvas");
   const status = document.getElementById("psx-geometry-status");
   if (!c || !status) return;
-  const yaw = document.getElementById("psx-geometry-yaw");
+  const angle = document.getElementById("psx-geometry-yaw");
   const snap = document.getElementById("psx-geometry-snap");
   const affine = document.getElementById("psx-geometry-affine");
   const yval = document.getElementById("psx-geometry-yaw-value");
   const sval = document.getElementById("psx-geometry-snap-value");
-  const gl = c.getContext("webgl", { antialias: false, alpha: false });
-  if (!gl) { status.textContent = "WebGL isn't available on this device. The explanation below still applies."; return; }
-  function compile(type, source) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-    return shader;
+  const ctx = c.getContext("2d", { alpha: false });
+  if (!ctx) { status.textContent = "Canvas isn't available on this device. The guide still applies."; return; }
+  const W = c.width, H = c.height;
+  const image = ctx.createImageData(W, H);
+  const data = image.data;
+  const vertices = [[-1.35,-1,0,0],[1.35,-1,1,0],[1.35,1,1,1],[-1.35,1,0,1]];
+  const triangles = [[0,1,2],[0,2,3]];
+  const edge = (a,b,x,y) => (b.x-a.x)*(y-a.y) - (b.y-a.y)*(x-a.x);
+  function project(v, yaw, grid) {
+    const depth = 3 + v[0] * Math.sin(yaw);
+    let x = W/2 + v[0]*Math.cos(yaw)*1.65*H/2/depth;
+    let y = H/2 - v[1]*1.65*H/2/depth;
+    if (grid > 0) {
+      const step = W/(2*grid);
+      x = Math.round(x/step)*step;
+      y = Math.round(y/step)*step;
+    }
+    return {x,y,z:depth,u:v[2],v:v[3]};
   }
-  try {
-    const program = gl.createProgram();
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, `
-      precision mediump float;
-      attribute vec2 aPosition;
-      attribute vec2 aUV;
-      uniform float uYaw;
-      uniform float uSnap;
-      uniform vec2 uAspect;
-      varying vec2 vUV;
-      varying vec2 vAffineUV;
-      varying float vW;
-      void main() {
-        float x = aPosition.x * cos(uYaw);
-        float z = 3.0 + aPosition.x * sin(uYaw);
-        vec2 projected = vec2(x * uAspect.x, aPosition.y * uAspect.y) / z;
-        if (uSnap > 0.0) {
-          vec2 grid = vec2(uSnap, uSnap * (uAspect.x / uAspect.y));
-          projected = floor(projected * grid + 0.5) / grid;
+  function draw() {
+    yval.textContent = angle.value + "°";
+    sval.textContent = snap.value === "0" ? "Off" : snap.value + " steps";
+    const yaw = Number(angle.value)*Math.PI/180;
+    const grid = Number(snap.value);
+    const v = vertices.map(p => project(p,yaw,grid));
+    for (let i=0;i<data.length;i+=4) {
+      data[i]=11; data[i+1]=13; data[i+2]=18; data[i+3]=255;
+    }
+    for (const [ia,ib,ic] of triangles) {
+      const a=v[ia], b=v[ib], d=v[ic];
+      const denom=edge(a,b,d.x,d.y);
+      if (Math.abs(denom)<1e-6) continue;
+      const xmin=Math.max(0,Math.floor(Math.min(a.x,b.x,d.x)));
+      const xmax=Math.min(W-1,Math.ceil(Math.max(a.x,b.x,d.x)));
+      const ymin=Math.max(0,Math.floor(Math.min(a.y,b.y,d.y)));
+      const ymax=Math.min(H-1,Math.ceil(Math.max(a.y,b.y,d.y)));
+      for(let y=ymin;y<=ymax;y++) for(let x=xmin;x<=xmax;x++) {
+        const w0=edge(b,d,x+.5,y+.5)/denom;
+        const w1=edge(d,a,x+.5,y+.5)/denom;
+        const w2=1-w0-w1;
+        if (w0<0 || w1<0 || w2<0) continue;
+        let u,vv;
+        if (affine.checked) {
+          u=w0*a.u+w1*b.u+w2*d.u; vv=w0*a.v+w1*b.v+w2*d.v;
+        } else {
+          const inv=w0/a.z+w1/b.z+w2/d.z;
+          u=(w0*a.u/a.z+w1*b.u/b.z+w2*d.u/d.z)/inv;
+          vv=(w0*a.v/a.z+w1*b.v/b.z+w2*d.v/d.z)/inv;
         }
-        gl_Position = vec4(projected * z, 0.0, z);
-        vUV = aUV;
-        vAffineUV = aUV * z;
-        vW = z;
-      }`));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `
-      precision mediump float;
-      varying vec2 vUV;
-      varying vec2 vAffineUV;
-      varying float vW;
-      uniform float uAffine;
-      void main() {
-        vec2 uv = mix(vUV, vAffineUV / vW, uAffine);
-        vec2 tile = vec2(uv.x * 8.0 + mod(floor(uv.y * 6.0), 2.0) * 0.5, uv.y * 6.0);
-        vec2 f = fract(tile);
-        float mortar = min(step(0.08, f.x), step(0.07, f.y));
-        float tone = mod(floor(tile.x) + floor(tile.y), 3.0) / 3.0;
-        vec3 brick = mix(vec3(0.49,0.24,0.17), vec3(0.76,0.47,0.30), tone);
-        vec3 col = mix(vec3(0.13,0.12,0.13), brick, mortar);
-        gl_FragColor = vec4(col, 1.0);
-      }`));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-    gl.useProgram(program);
-    // Two triangles share a diagonal: affine UV interpolation is visibly different on each.
-    const vertices = new Float32Array([
-      -1.35,-1.0,0,0, 1.35,-1.0,1,0, 1.35,1.0,1,1,
-      -1.35,-1.0,0,0, 1.35,1.0,1,1, -1.35,1.0,0,1
-    ]);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-    for (const [name, offset] of [["aPosition", 0], ["aUV", 8]]) {
-      const loc = gl.getAttribLocation(program, name);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 16, offset);
+        const ty=vv*6, row=Math.floor(ty), tx=u*8+(row%2)*.5, col=Math.floor(tx);
+        const mortar=(tx-col)<.08 || (ty-row)<.07;
+        const tone=((col+row)%3+3)%3;
+        const i=(y*W+x)*4;
+        data[i]=mortar?34:125+tone*22;
+        data[i+1]=mortar?31:62+tone*18;
+        data[i+2]=mortar?33:43+tone*10;
+      }
     }
-    const u = {};
-    for (const name of ["uYaw","uSnap","uAspect","uAffine"]) u[name] = gl.getUniformLocation(program,name);
-    function draw() {
-      yval.textContent = yaw.value + "°";
-      sval.textContent = snap.value === "0" ? "Off" : snap.value + " steps";
-      gl.viewport(0, 0, c.width, c.height);
-      gl.clearColor(.043,.052,.07,1);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(u.uYaw, Number(yaw.value)*Math.PI/180);
-      gl.uniform1f(u.uSnap, Number(snap.value));
-      gl.uniform2f(u.uAspect, 1.65*c.height/c.width, 1.65);
-      gl.uniform1f(u.uAffine, affine.checked ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      status.textContent = affine.checked ? "Affine UV interpolation" : "Perspective-correct UV interpolation";
-    }
-    for (const input of [yaw,snap,affine]) input.addEventListener("input", draw);
-    draw();
-  } catch (err) {
-    console.warn("Geometry demonstration unavailable", err);
-    status.textContent = "The interactive demonstration couldn't initialize. The guide remains available below.";
+    ctx.putImageData(image,0,0);
+    status.textContent = affine.checked ? "Affine UV interpolation" : "Perspective-correct UV interpolation";
   }
+  let queued=false;
+  function schedule() {
+    if(queued) return;
+    queued=true;
+    requestAnimationFrame(()=>{queued=false;draw();});
+  }
+  for (const input of [angle,snap,affine]) input.addEventListener("input",schedule);
+  draw();
 })();
