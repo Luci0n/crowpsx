@@ -25,6 +25,10 @@ The package documentation specifies Unity 2022.3 LTS or newer and lists testing 
 
 See the [shader reference](https://luci0n.github.io/crowpsx/docs/surface-shaders/) and [Material Manager guide](https://luci0n.github.io/crowpsx/docs/material-manager/).
 
+## Free tools for retro game developers
+
+[PSX texture converter](https://luci0n.github.io/crowpsx/tools/psx-texture-converter/) — reduce image resolution, change color depth and Bayer dithering, preview repeating tiles, and export PNGs directly in your browser. No CrowPSX purchase required.
+
 ## Where should I start?
 
 1. [Install and validate CrowPSX](https://luci0n.github.io/crowpsx/docs/installation/).
