@@ -21,6 +21,7 @@
   try {
     const program = gl.createProgram();
     gl.attachShader(program, compile(gl.VERTEX_SHADER, `
+      precision mediump float;
       attribute vec2 aPosition;
       attribute vec2 aUV;
       uniform float uYaw;
@@ -34,7 +35,7 @@
         float z = 3.0 + aPosition.x * sin(uYaw);
         vec2 projected = vec2(x * uAspect.x, aPosition.y * uAspect.y) / z;
         if (uSnap > 0.0) {
-          vec2 grid = vec2(uSnap, uSnap * uAspect.x);
+          vec2 grid = vec2(uSnap, uSnap * (uAspect.x / uAspect.y));
           projected = floor(projected * grid + 0.5) / grid;
         }
         gl_Position = vec4(projected * z, 0.0, z);
@@ -84,7 +85,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u.uYaw, Number(yaw.value)*Math.PI/180);
       gl.uniform1f(u.uSnap, Number(snap.value));
-      gl.uniform2f(u.uAspect, 2.2*c.height/c.width, 2.2);
+      gl.uniform2f(u.uAspect, 1.65*c.height/c.width, 1.65);
       gl.uniform1f(u.uAffine, affine.checked ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       status.textContent = affine.checked ? "Affine UV interpolation" : "Perspective-correct UV interpolation";
