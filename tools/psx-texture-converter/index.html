@@ -89,10 +89,11 @@ button:active:not(:disabled),summary:active{transform:scale(.96)}
 }
 
 /* Material map workspace and WebGL viewport */
+.mesh-active .tile-control{visibility:hidden}
 .dock{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
 .previews[data-view=map],.previews[data-view=three]{grid-template-columns:1fr}.previews[data-view=map] #sourcePane,.previews[data-view=three] #sourcePane,.previews[data-view=three] #resultPane{display:none}
 #meshPane{display:none;min-width:0;min-height:0}.previews[data-view=three] #meshPane{display:flex;flex-direction:column}.mesh-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#282929 0%,#141515 53%,#090909 85%);border:1px solid #222;border-radius:6px}
-.mesh-stage #meshCanvas{width:100%;height:100%;display:block;background:none;touch-action:none;cursor:grab}.mesh-stage #meshCanvas:active{cursor:grabbing}
+.mesh-stage #meshCanvas,.mesh-stage #meshSoftCanvas{width:100%;height:100%;display:block;background:none;touch-action:none;cursor:grab}.mesh-stage #meshCanvas:active,.mesh-stage #meshSoftCanvas:active{cursor:grabbing}
 .mesh-hint{position:absolute;left:10px;bottom:10px;color:#a0a0a0;font:11px var(--mono);pointer-events:none}.mesh-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#181818;border:1px solid #444;padding:15px;border-radius:5px;text-align:center;font-size:13px;width:min(90%,300px)}
 .map-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.map-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:6px 0 9px}.map-actions button,.map-bundle{border:1px solid #414141;background:#171717;border-radius:5px;min-height:42px;font-size:12px;padding:8px 12px}.map-actions button{flex:1}.map-check{display:flex;align-items:center;gap:7px;color:#bcbcbc;font-size:13px;white-space:nowrap;min-height:42px}.map-check input{width:18px;height:18px;accent-color:white}.map-bundle{width:100%;margin-top:9px;text-align:left;justify-content:flex-start;font-weight:600}.map-bundle .icon{width:18px;height:18px}.map-bundle small{margin-left:auto;font-weight:400;font-size:11px;color:#aaa}.map-bundle:disabled{opacity:.45}
 .export-material{margin-top:12px}.export-material button{margin-top:6px}
@@ -109,7 +110,7 @@ button:active:not(:disabled),summary:active{transform:scale(.96)}
 <div class="workbench">
 <section class="workspace" aria-label="Texture workspace" id="workspace">
 <div class="viewbar"><div class="tabs" aria-label="Preview mode"><button type="button" data-view="compare" aria-pressed="true">Compare</button><button type="button" data-view="source" aria-pressed="false">Source</button><button type="button" data-view="converted" aria-pressed="false">Output</button><button type="button" data-view="three" aria-pressed="false">3D</button></div><span class="file-name" id="fileinfo">brick.png</span><button type="button" id="compactPreview" aria-pressed="false" aria-label="Shrink preview to make room for controls">Shrink</button><label class="tile-control"><input type="checkbox" id="tile" aria-label="Tile preview">Tile</label></div>
-<div class="previews" id="previews" data-view="compare"><div class="pick-status" id="pickStatus" aria-live="polite"></div><div class="preview" id="sourcePane"><div class="previewhead"><strong>Source</strong><span id="sourceSize"></span></div><div class="stage fit"><canvas id="before" aria-label="Original texture"></canvas></div></div><div class="preview" id="resultPane"><div class="previewhead"><strong class="active">Output</strong><span id="resultSize"></span></div><div class="stage fit"><canvas id="after" class="pixel" aria-label="Converted texture"></canvas></div></div><div id="meshPane"><div class="stage mesh-stage"><canvas id="meshCanvas" aria-label="Interactive 3D material preview"></canvas><span class="mesh-hint">Drag to orbit · pinch or wheel to zoom</span><div id="meshFallback" class="mesh-fallback" hidden>3D preview requires WebGL. All 2D texture maps remain available.</div></div></div></div>
+<div class="previews" id="previews" data-view="compare"><div class="pick-status" id="pickStatus" aria-live="polite"></div><div class="preview" id="sourcePane"><div class="previewhead"><strong>Source</strong><span id="sourceSize"></span></div><div class="stage fit"><canvas id="before" aria-label="Original texture"></canvas></div></div><div class="preview" id="resultPane"><div class="previewhead"><strong class="active">Output</strong><span id="resultSize"></span></div><div class="stage fit"><canvas id="after" class="pixel" aria-label="Converted texture"></canvas></div></div><div id="meshPane"><div class="stage mesh-stage"><canvas id="meshCanvas" aria-label="Interactive 3D material preview"></canvas><canvas id="meshSoftCanvas" aria-label="Interactive 3D material preview" hidden></canvas><span class="mesh-hint">Drag to orbit · pinch or wheel to zoom</span><div id="meshFallback" class="mesh-fallback" hidden>Loading the standard 3D renderer…</div></div></div></div>
 <div class="status"><span class="preview-info" id="summary" aria-live="polite"></span><span class="status-right"><span id="previewStatus">Fit</span><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener" aria-label="CrowPSX on Unity Asset Store">CrowPSX <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></span></div></section>
 <aside class="inspector" aria-label="Texture controls"><div class="settings-grid">
 
@@ -288,7 +289,7 @@ $("editCustom").addEventListener("click",()=>{e.mode.value="palette";e.palette.v
 $("presetSelect").addEventListener("change",()=>{if($("presetSelect").value)setPreset($("presetSelect").value);$("options").open=false;});
 function selectPanel(name){if(name!=="palette"&&picking)stopPick();activePanel=name;document.body.classList.toggle("generator-open",name==="generate");document.body.classList.toggle("maps-open",name==="maps");if(name==="maps")activateMapTab(mapTab);else if($("previews").dataset.view==="map")selectView("converted");setVisibility();document.querySelectorAll("[data-inspector]").forEach(p=>p.hidden=p.id!=="panel-"+name);document.querySelectorAll("button[data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===name)));document.querySelector(".settings-grid").scrollTop=0;}
 document.querySelectorAll("button[data-panel]").forEach(b=>b.addEventListener("click",()=>selectPanel(b.dataset.panel)));
-e.tile.addEventListener("input",schedule);e.zoom.addEventListener("change",()=>{updateZoom();$("options").open=false;});document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setPreset(b.dataset.preset)));function selectView(view){if(view==="three"){if(activePanel!=="maps"){activePanel="maps";document.body.classList.remove("generator-open");document.body.classList.add("maps-open");document.querySelectorAll("[data-inspector]").forEach(p=>p.hidden=p.id!=="panel-maps");document.querySelectorAll("button[data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel==="maps")));}setMapTabUI("preview");}const preview=$("previews"),changed=preview.dataset.view!==view;preview.dataset.view=view;if(changed&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&preview.animate){preview.animate([{opacity:.66},{opacity:1}],{duration:180,easing:"ease-out"});}document.querySelectorAll("button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view||(view==="map"&&b.dataset.view==="converted"))));if(view==="converted"||view==="compare"||view==="map")drawOutput();updateZoom();updateMaterialView();}document.querySelectorAll("button[data-view]").forEach(b=>b.addEventListener("click",()=>selectView(b.dataset.view)));
+e.tile.addEventListener("input",schedule);e.zoom.addEventListener("change",()=>{updateZoom();$("options").open=false;});document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setPreset(b.dataset.preset)));function selectView(view){if(view==="three"){if(activePanel!=="maps"){activePanel="maps";document.body.classList.remove("generator-open");document.body.classList.add("maps-open");document.querySelectorAll("[data-inspector]").forEach(p=>p.hidden=p.id!=="panel-maps");document.querySelectorAll("button[data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel==="maps")));}setMapTabUI("preview");}const preview=$("previews"),changed=preview.dataset.view!==view;preview.dataset.view=view;document.body.classList.toggle("mesh-active",view==="three");if(changed&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&preview.animate){preview.animate([{opacity:.66},{opacity:1}],{duration:180,easing:"ease-out"});}document.querySelectorAll("button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view||(view==="map"&&b.dataset.view==="converted"))));if(view==="converted"||view==="compare"||view==="map")drawOutput();updateZoom();updateMaterialView();}document.querySelectorAll("button[data-view]").forEach(b=>b.addEventListener("click",()=>selectView(b.dataset.view)));
 $("reset").addEventListener("click",()=>{if(genActive){gen={type:gen.type,seed:8241,...materials[gen.type],layers:[],detail:detailDefaults(gen.type)};selectedLayer=-1;editingLayer=false;genDirty=true;updateGenControls();}e.tile.checked=false;e.zoom.value="fit";setPreset("classic");$("options").open=false;});$("open").addEventListener("click",()=>e.file.click());e.file.addEventListener("change",()=>loadFile(e.file.files[0]));e.sample.addEventListener("change",()=>{if(!e.sample.value)return;job++;e.file.value="";$("error").textContent="";sample(e.sample.value);e.sample.value="";$("options").open=false;});
 const work=$("workspace");work.addEventListener("dragover",ev=>{ev.preventDefault();work.classList.add("drop");});work.addEventListener("dragleave",ev=>{if(!work.contains(ev.relatedTarget))work.classList.remove("drop");});work.addEventListener("drop",ev=>{ev.preventDefault();work.classList.remove("drop");loadFile(ev.dataTransfer.files[0]);});
 function replicatePixels(data,w,h,factor){
@@ -730,8 +731,8 @@ function refreshMeshTextures(){
 }
 function uploadMesh(r){if(meshGeometryType===meshState.type&&r.count)return;const m=makeMesh(meshState.type),gl=r.gl;gl.bindBuffer(gl.ARRAY_BUFFER,r.vbo);gl.bufferData(gl.ARRAY_BUFFER,m.vertices,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,r.ibo);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.indices,gl.STATIC_DRAW);r.count=m.indices.length;meshGeometryType=meshState.type;}
 function drawMesh(){
- if($("previews").dataset.view!=="three")return;const r=renderer||initRenderer();if(!r||!meshUploadedCache)return;
- const canvas=$("meshCanvas"),rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ if($("previews").dataset.view!=="three")return;const r=renderer||initRenderer();if(!r){drawSoftwareMesh();return;}if(!meshUploadedCache)return;
+ const canvas=$("meshCanvas");canvas.hidden=false;$("meshSoftCanvas").hidden=true;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
  const {gl,prog,attrs,uniforms:u}=r,scale=Math.min(devicePixelRatio||1,2,1400/Math.max(rect.width,rect.height)),w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);uploadMesh(r);
  gl.bindBuffer(gl.ARRAY_BUFFER,r.vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,r.ibo);
  for(const [attr,size,offset] of [["aPos",3,0],["aNormal",3,12],["aTangent",3,24],["aUV",2,36]]){gl.enableVertexAttribArray(attrs[attr]);gl.vertexAttribPointer(attrs[attr],size,gl.FLOAT,false,44,offset);}
@@ -748,7 +749,7 @@ function animateMesh(time){
 function startMeshSpin(){if(meshState.spin&&!meshState.frame&&$("previews").dataset.view==="three"){meshState.last=0;meshState.frame=requestAnimationFrame(animateMesh);}}
 function resetCamera(){meshState.yaw=.65;meshState.pitch=.32;meshState.distance=4.1;drawMesh();}
 function initMeshControls(){
- const c=$("meshCanvas");let lastPinch=0;
+ const c=$("meshCanvas").parentElement;let lastPinch=0;
  $("meshSelect").addEventListener("change",()=>{meshState.type=$("meshSelect").value;resetCamera();updateMaterialView();});
  $("previewMode").addEventListener("change",()=>{meshState.mode=$("previewMode").value;drawMesh();});
  $("meshRepeat").addEventListener("input",()=>{meshState.repeat=+$("meshRepeat").value;$("meshRepeatOut").textContent=meshState.repeat+"×";drawMesh();});
@@ -759,9 +760,60 @@ function initMeshControls(){
  c.addEventListener("pointermove",ev=>{const old=meshState.activePointers.get(ev.pointerId);if(!old)return;const now=[ev.clientX,ev.clientY];meshState.activePointers.set(ev.pointerId,now);if(meshState.activePointers.size===1){meshState.yaw-=(now[0]-old[0])*.009;meshState.pitch=clamp(meshState.pitch+(now[1]-old[1])*.009,-1.4,1.4);}else if(meshState.activePointers.size===2){const [a,b]=[...meshState.activePointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(lastPinch>0&&d>0)meshState.distance=clamp(meshState.distance*lastPinch/d,2.25,9);lastPinch=d;}drawMesh();});
  for(const event of ["pointerup","pointercancel","lostpointercapture"])c.addEventListener(event,ev=>{meshState.activePointers.delete(ev.pointerId);lastPinch=0;});
  c.addEventListener("wheel",ev=>{ev.preventDefault();meshState.distance=clamp(meshState.distance*Math.exp(ev.deltaY*.001),2.25,9);drawMesh();},{passive:false});
- c.addEventListener("webglcontextlost",ev=>{ev.preventDefault();renderer=null;meshUploadedCache=null;meshGeometryType="";$("meshFallback").hidden=false;});
- c.addEventListener("webglcontextrestored",()=>{renderer=null;meshUnsupported=false;meshUploadedCache=null;meshGeometryType="";refreshMeshTextures();drawMesh();});
- if("ResizeObserver" in window)new ResizeObserver(()=>drawMesh()).observe(c.parentElement);else window.addEventListener("resize",drawMesh);
+ $("meshCanvas").addEventListener("webglcontextlost",ev=>{ev.preventDefault();renderer=null;meshUnsupported=true;meshUploadedCache=null;meshGeometryType="";drawSoftwareMesh();});
+ $("meshCanvas").addEventListener("webglcontextrestored",()=>{renderer=null;meshUnsupported=false;meshUploadedCache=null;meshGeometryType="";refreshMeshTextures();drawMesh();});
+ if("ResizeObserver" in window)new ResizeObserver(()=>drawMesh()).observe(c);else window.addEventListener("resize",drawMesh);
+}
+
+/* CPU rasterizer fallback for browsers without WebGL. Uses the same meshes,
+   depth-tested perspective, tangent-space normal and roughness shading. */
+let softwareCache=null,softwareMesh=null,softwareType="";
+function rasterizeMaterial(mesh,view,eye,light,repeat,flip,mode,tex,w,h){
+ const rgba=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h).fill(Infinity),verts=mesh.vertices,idx=mesh.indices,trans=new Float32Array(verts.length/11*4),tw=tex.w,th=tex.h;
+ for(let j=0;j<verts.length/11;j++){
+  let i=j*11,k=j*4,x=verts[i],y=verts[i+1],z=verts[i+2],cw=view[3]*x+view[7]*y+view[11]*z+view[15],cx=view[0]*x+view[4]*y+view[8]*z+view[12],cy=view[1]*x+view[5]*y+view[9]*z+view[13],cz=view[2]*x+view[6]*y+view[10]*z+view[14];
+  trans[k]=(cx/cw*.5+.5)*w;trans[k+1]=(.5-cy/cw*.5)*h;trans[k+2]=cz/cw;trans[k+3]=1/cw;
+ }
+ const color=tex.albedo,norm=tex.normal,rough=tex.roughness,height=tex.height,edge=(ax,ay,bx,by,x,y)=>(bx-ax)*(y-ay)-(by-ay)*(x-ax),inv255=1/255;
+ for(let t=0;t<idx.length;t+=3){
+  let ia=idx[t],ib=idx[t+1],ic=idx[t+2],a=ia*4,b=ib*4,c=ic*4,ax=trans[a],ay=trans[a+1],bx=trans[b],by=trans[b+1],cx=trans[c],cy=trans[c+1];
+  if(trans[a+3]<=0||trans[b+3]<=0||trans[c+3]<=0)continue;
+  const area=edge(ax,ay,bx,by,cx,cy);if(Math.abs(area)<.0001)continue;
+  const minX=Math.max(0,Math.floor(Math.min(ax,bx,cx))),maxX=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),minY=Math.max(0,Math.floor(Math.min(ay,by,cy))),maxY=Math.min(h-1,Math.ceil(Math.max(ay,by,cy))),va=ia*11,vb=ib*11,vc=ic*11;
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+   const px=x+.5,py=y+.5,a0=edge(bx,by,cx,cy,px,py)/area,b0=edge(cx,cy,ax,ay,px,py)/area,c0=1-a0-b0;
+   if(a0<-.00001||b0<-.00001||c0<-.00001)continue;
+   const p=y*w+x,z=a0*trans[a+2]+b0*trans[b+2]+c0*trans[c+2];if(z>=depth[p])continue;
+   let k0=a0*trans[a+3],k1=b0*trans[b+3],k2=c0*trans[c+3],den=k0+k1+k2;k0/=den;k1/=den;k2/=den;
+   const interpolate=k=>verts[va+k]*k0+verts[vb+k]*k1+verts[vc+k]*k2;
+   const u=frac(interpolate(9)*repeat),v=frac(interpolate(10)*repeat),sx=Math.min(tw-1,Math.floor(u*tw)),sy=Math.min(th-1,Math.floor((1-v)*th)),q=(sy*tw+sx)*4;
+   if(color[q+3]<6)continue;depth[p]=z;const out=p*4;
+   if(mode==="unlit"||mode==="normal"){const data=mode==="normal"?norm:color;rgba[out]=data[q];rgba[out+1]=data[q+1];rgba[out+2]=data[q+2];}
+   else if(mode==="roughness"||mode==="height"){const data=mode==="roughness"?rough:height;rgba[out]=rgba[out+1]=rgba[out+2]=data[q];}
+   else{
+    let nx=interpolate(3),ny=interpolate(4),nz=interpolate(5),nlen=Math.hypot(nx,ny,nz)||1;nx/=nlen;ny/=nlen;nz/=nlen;
+    let tx=interpolate(6),ty=interpolate(7),tz=interpolate(8),dp=tx*nx+ty*ny+tz*nz;tx-=nx*dp;ty-=ny*dp;tz-=nz*dp;let tl=Math.hypot(tx,ty,tz)||1;tx/=tl;ty/=tl;tz/=tl;
+    const bx2=ny*tz-nz*ty,by2=nz*tx-nx*tz,bz2=nx*ty-ny*tx,lx=norm[q]*inv255*2-1,ly=(norm[q+1]*inv255*2-1)*flip,lz=norm[q+2]*inv255*2-1;
+    let X=tx*lx+bx2*ly+nx*lz,Y=ty*lx+by2*ly+ny*lz,Z=tz*lx+bz2*ly+nz*lz,N=Math.hypot(X,Y,Z)||1;X/=N;Y/=N;Z/=N;
+    let vx=eye[0]-interpolate(0),vy=eye[1]-interpolate(1),vz=eye[2]-interpolate(2),vl=Math.hypot(vx,vy,vz)||1;vx/=vl;vy/=vl;vz/=vl;
+    let hx=light[0]+vx,hy=light[1]+vy,hz=light[2]+vz,hl=Math.hypot(hx,hy,hz)||1;hx/=hl;hy/=hl;hz/=hl;
+    const diff=Math.max(0,X*light[0]+Y*light[1]+Z*light[2]),r=rough[q]*inv255,sp=Math.pow(Math.max(0,X*hx+Y*hy+Z*hz),mix(92,5,r))*(1-r)*.44*.37,ao=mix(.77,1,height[q]*inv255),rim=Math.pow(1-Math.max(0,X*vx+Y*vy+Z*vz),2.5)*.0084;
+    for(let channel=0;channel<3;channel++){const ambient=[.38,.40,.44][channel],key=[.95,.90,.83][channel];rgba[out+channel]=Math.pow(clamp(Math.pow(color[q+channel]*inv255,2.2)*(ambient+key*diff*.88)*ao+sp+rim,0,1),1/2.2)*255;}
+   }
+   rgba[out+3]=color[q+3];
+  }
+ }
+ return rgba;
+}
+function drawSoftwareMesh(){
+ const canvas=$("meshSoftCanvas"),maps=getMaps();if(!maps)return;const glCanvas=$("meshCanvas");glCanvas.hidden=true;canvas.hidden=false;$("meshFallback").hidden=true;
+ const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const s=Math.min(1,400/Math.max(rect.width,rect.height)),w=Math.max(1,Math.round(rect.width*s)),h=Math.max(1,Math.round(rect.height*s));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ if(!softwareCache||softwareCache.maps!==maps){softwareCache={maps,w:maps.w,h:maps.h,albedo:result.getContext("2d").getImageData(0,0,result.width,result.height).data,normal:maps.normal,roughness:maps.roughness,height:maps.height};}
+ if(!softwareMesh||softwareType!==meshState.type){softwareType=meshState.type;softwareMesh=makeMesh(softwareType);}
+ const d=meshState.distance,cp=Math.cos(meshState.pitch),eye=[Math.sin(meshState.yaw)*cp*d,Math.sin(meshState.pitch)*d,Math.cos(meshState.yaw)*cp*d],a=meshState.light*Math.PI/180,light=unit([Math.sin(a),.8,Math.cos(a)]),aspect=w/h,fov=Math.PI/3,fitFov=aspect<1?2*Math.atan(Math.tan(fov/2)/aspect):fov;
+ const view=matMultiply(perspective(fitFov,aspect,.05,30),lookAt(eye)),pixels=rasterizeMaterial(softwareMesh,view,eye,light,meshState.repeat,$("normalFormat").value==="dx"?-1:1,meshState.mode,softwareCache,w,h);
+ canvas.getContext("2d").putImageData(new ImageData(pixels,w,h),0,0);$("previewStatus").textContent="3D · standard";
 }
 
 initMaps();
