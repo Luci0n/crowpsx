@@ -61,27 +61,83 @@ button:active:not(:disabled),summary:active{transform:scale(.96)}
 .layer-actions{display:flex;align-items:center;gap:5px;margin:6px 0 10px}.layer-actions label{flex:1;font-size:12px;color:#aaa;display:flex;align-items:center;gap:5px;white-space:nowrap}.layer-actions input{accent-color:#fff;width:17px;height:17px}.layer-color{grid-template-columns:42px minmax(0,1fr)}
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){.generator-open .stage,.generator-open .previews[data-view=compare] .stage{height:min(32dvh,calc(100vw - 28px))}.generator{margin-top:0}.generator-open .settings-grid{padding-top:8px}.gen-tabs{margin:5px 0 7px}.gen-tabs button{min-height:34px;font-size:12px}.gen-colors label{font-size:11px;gap:3px}.generator input[type=color]{height:36px}.generator .field{margin-bottom:6px}.seed-row input{font-size:16px}.dock button{font-size:9px;gap:3px}.dock button .icon{width:22px;height:22px}.layer-add select{font-size:13px}.layer-actions button{min-height:35px}.layer-list{margin:5px 0}.layer-chip{min-height:34px}.layer-add button{min-height:38px}}
 
+/* Layer stack: touch-friendly rows with a dedicated inspector, not a chip strip. */
+.gen-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gen-tabs button{white-space:nowrap}
+.material-detail-title{font:12px var(--mono);color:#999;margin:0 0 10px}
+.layer-stack-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:13px;font-weight:600}.layer-stack-head small{color:#888;font-weight:400;font-size:11px}.layer-count{font:11px var(--mono);color:#999;margin-left:6px}
+.layer-list{display:flex;flex-direction:column;gap:5px;overflow:visible;margin:8px 0;padding:0}
+.layer-row{display:grid;grid-template-columns:42px minmax(0,1fr) 38px 38px;gap:3px;align-items:center;border:1px solid #333;background:#151515;border-radius:6px;min-height:48px;padding:2px}.layer-row.is-hidden{opacity:.60}.layer-row:focus-within{border-color:#888}
+.layer-row button{min-height:42px;border-radius:4px;padding:4px;font-size:13px;gap:4px}.layer-row button:hover{background:#2a2a2a}.layer-row .layer-open{justify-content:flex-start;min-width:0;text-align:left;gap:8px}.layer-row .layer-open .layer-text{min-width:0;display:flex;flex-direction:column;line-height:1.2}.layer-row .layer-open strong{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.layer-row .layer-open small{font-size:10px;color:#a4a4a4;margin-top:4px}
+.layer-color-dot,.base-swatch{width:26px;height:26px;border:1px solid #ffffff33;border-radius:4px;flex:none}.layer-row .icon{width:18px;height:18px}.layer-base{display:flex;align-items:center;gap:8px;padding:10px 7px;border:1px dashed #3a3a3a;border-radius:5px;color:#c0c0c0;font-size:12px}.layer-base small{margin-left:auto;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer-edit-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;margin-bottom:5px}.layer-edit-head button{min-height:40px;padding:5px 8px;border:1px solid #3b3b3b;border-radius:5px;font-size:13px}.layer-edit-head strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600}.layer-edit-head span{font:11px var(--mono);color:#888}
+.layer-edit-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 12px}.layer-edit-tabs button{border-radius:5px;background:#161616;border:1px solid #333;font-size:12px;min-height:37px;padding:5px}.layer-edit-tabs button[aria-pressed=true]{background:#ddd;color:#111;border-color:#ddd}.layer-manage-row{display:flex;gap:6px;margin-bottom:9px;align-items:center}.layer-manage-row button,.layer-manage-row label{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #333;border-radius:5px;font-size:12px;background:#191919}.layer-manage-row input{accent-color:#eee}
+#layerName{min-width:0;width:100%;background:#171717;border:1px solid #3a3a3a;border-radius:5px;padding:9px;font-size:14px}
+.layer-open[aria-pressed=true]{color:#fff}.layer-row .layer-open:focus-visible{outline-offset:0}
+#compactPreview{display:none}
+@media(max-width:900px) and (orientation:portrait),(max-width:600px){
+ .generator-open .stage,.generator-open .previews[data-view=compare] .stage{height:min(30dvh,calc(100vw - 28px));min-height:104px}
+ .generator-open .settings-grid{padding-top:6px}
+ .generator-open .gen-tabs{position:sticky;top:0;background:#090909;z-index:3;margin-top:3px;margin-bottom:8px}
+ .generator-open .gen-tabs button{min-height:40px;font-size:12px}
+ .layer-row{grid-template-columns:42px minmax(0,1fr) 42px 42px;min-height:50px}
+ .layer-row button{min-height:44px}.layer-edit-tabs button{min-height:42px}
+ .material-detail-title{margin-bottom:5px;font-size:11px}
+ .generator-open #compactPreview{display:inline-flex;padding:2px 5px;min-height:28px;font-size:11px;color:#ccc;border:1px solid #333;border-radius:5px;white-space:nowrap}
+ .generator-open.preview-compact .stage,.generator-open.preview-compact .previews[data-view=compare] .stage{height:13dvh;min-height:80px}
+ #layerName{font-size:16px}.layer-stack-head{margin-bottom:5px}
+}
+
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2h7v2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 11V4m0 7h7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol><symbol id="i-resize" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2c1.5 0 2.2-1.5 1.3-2.6-.7-.9-.3-2.2.9-2.2h2A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="16" cy="8.5" r=".8"/><circle cx="17.8" cy="12.8" r=".8"/></symbol><symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-dither" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r=".8"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r=".8"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r=".8"/><circle cx="19" cy="19" r="1.5"/></g></symbol><symbol id="i-tile" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pick" viewBox="0 0 24 24"><path d="m14 4 6 6m-2-8 4 4-4 4-3-3-10 10v3h3L18 10M13 6l5 5"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-fx" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="3.5"/></symbol></svg>
-<header class="topbar"><div class="header-left"><button class="icon-button" id="open" type="button" aria-label="Open image" title="Open image"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"><a class="brand" href="https://luci0n.github.io/crowpsx/" target="_blank" rel="noopener">CrowBite</a></div><div class="titleblock"><h1>Texture</h1><span class="version">2.0</span></div><div class="header-right"><details class="menu" id="options"><summary aria-label="More options" title="More options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></summary><div class="menu-content"><h2>Texture settings</h2><div class="menu-row"><label for="sample">Sample</label><select id="sample" aria-label="Sample texture"><option value="">Samples</option><option value="brick">Brick</option><option value="concrete">Concrete</option><option value="metal">Metal</option><option value="wood">Wood</option></select></div><div class="menu-row"><label for="presetSelect">Preset</label><select id="presetSelect" aria-label="Preset"><option value="subtle">Subtle</option><option value="classic" selected>Classic</option><option value="harsh">Harsh</option><option value="">Custom</option></select></div><div class="menu-row"><label for="zoom">Zoom</label><select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option></select></div><button id="reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span></button><div class="menu-links"><strong>CrowPSX for Unity</strong><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener">Unity Asset Store <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://www.fab.com/listings/6b51db7e-d3c2-43a4-b55e-5afc7240f7ad" target="_blank" rel="noopener">Fab <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" target="_blank" rel="noopener">Rendering notes <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div></div></details><button class="head-export" id="export" type="button" aria-label="Export PNG" title="Export PNG"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Export</span></button></div></header>
+<header class="topbar"><div class="header-left"><button class="icon-button" id="open" type="button" aria-label="Open image" title="Open image"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"><a class="brand" href="https://luci0n.github.io/crowpsx/" target="_blank" rel="noopener">CrowBite</a></div><div class="titleblock"><h1>Texture</h1><span class="version">2.1</span></div><div class="header-right"><details class="menu" id="options"><summary aria-label="More options" title="More options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></summary><div class="menu-content"><h2>Texture settings</h2><div class="menu-row"><label for="sample">Sample</label><select id="sample" aria-label="Sample texture"><option value="">Samples</option><option value="brick">Brick</option><option value="concrete">Concrete</option><option value="metal">Metal</option><option value="wood">Wood</option></select></div><div class="menu-row"><label for="presetSelect">Preset</label><select id="presetSelect" aria-label="Preset"><option value="subtle">Subtle</option><option value="classic" selected>Classic</option><option value="harsh">Harsh</option><option value="">Custom</option></select></div><div class="menu-row"><label for="zoom">Zoom</label><select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option></select></div><button id="reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span></button><div class="menu-links"><strong>CrowPSX for Unity</strong><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener">Unity Asset Store <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://www.fab.com/listings/6b51db7e-d3c2-43a4-b55e-5afc7240f7ad" target="_blank" rel="noopener">Fab <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" target="_blank" rel="noopener">Rendering notes <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div></div></details><button class="head-export" id="export" type="button" aria-label="Export PNG" title="Export PNG"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Export</span></button></div></header>
 <main class="shell">
 <p class="error" id="error" role="alert"></p>
 <div class="workbench">
 <section class="workspace" aria-label="Texture workspace" id="workspace">
-<div class="viewbar"><div class="tabs" aria-label="Preview mode"><button type="button" data-view="compare" aria-pressed="true">Compare</button><button type="button" data-view="source" aria-pressed="false">Source</button><button type="button" data-view="converted" aria-pressed="false">Output</button></div><span class="file-name" id="fileinfo">brick.png</span><label class="tile-control"><input type="checkbox" id="tile" aria-label="Tile preview">Tile</label></div>
+<div class="viewbar"><div class="tabs" aria-label="Preview mode"><button type="button" data-view="compare" aria-pressed="true">Compare</button><button type="button" data-view="source" aria-pressed="false">Source</button><button type="button" data-view="converted" aria-pressed="false">Output</button></div><span class="file-name" id="fileinfo">brick.png</span><button type="button" id="compactPreview" aria-pressed="false" aria-label="Shrink preview to make room for controls">Shrink</button><label class="tile-control"><input type="checkbox" id="tile" aria-label="Tile preview">Tile</label></div>
 <div class="previews" id="previews" data-view="compare"><div class="pick-status" id="pickStatus" aria-live="polite"></div><div class="preview" id="sourcePane"><div class="previewhead"><strong>Source</strong><span id="sourceSize"></span></div><div class="stage fit"><canvas id="before" aria-label="Original texture"></canvas></div></div><div class="preview" id="resultPane"><div class="previewhead"><strong class="active">Output</strong><span id="resultSize"></span></div><div class="stage fit"><canvas id="after" class="pixel" aria-label="Converted texture"></canvas></div></div></div>
 <div class="status"><span class="preview-info" id="summary" aria-live="polite"></span><span class="status-right"><span id="previewStatus">Fit</span><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener" aria-label="CrowPSX on Unity Asset Store">CrowPSX <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></span></div></section>
 <aside class="inspector" aria-label="Texture controls"><div class="settings-grid">
 
 <section class="section generator" id="panel-generate" data-inspector hidden>
  <div class="gen-top"><h2>Generate texture</h2><button id="genResume" type="button" hidden>Use generator</button></div>
- <div class="gen-tabs" aria-label="Generator controls"><button data-gen-page="material" aria-pressed="true" type="button">Material</button><button data-gen-page="pattern" aria-pressed="false" type="button">Pattern</button><button data-gen-page="layers" aria-pressed="false" type="button">Layers</button></div>
+ <div class="gen-tabs" aria-label="Generator controls"><button data-gen-page="material" aria-pressed="true" type="button">Material</button><button data-gen-page="pattern" aria-pressed="false" type="button">Pattern</button><button data-gen-page="detail" aria-pressed="false" type="button">Detail</button><button data-gen-page="layers" aria-pressed="false" type="button">Layers</button></div>
  <div data-gen-pane="material"><div class="field"><label for="materialType">Surface</label><select id="materialType"></select></div><div class="field"><label for="genSeed">Seed</label><div class="seed-row"><input type="number" id="genSeed" min="0" max="999999999" step="1" inputmode="numeric"><button id="randomSeed" title="Random seed" aria-label="Random seed" type="button">↻</button></div></div>
  <div class="gen-colors"><label>Base<input id="genbase" type="color" aria-label="Base color"></label><label>Variation<input id="genalt" type="color" aria-label="Variation color"></label><label>Joints<input id="genjoint" type="color" aria-label="Joint color"></label></div></div>
  <div data-gen-pane="pattern" hidden><div class="field"><label for="gencols">Columns</label><div class="range-set"><input id="gencols" type="range" min="1" max="16" step="1"><output id="gencolsOut"></output></div></div><div class="field"><label for="genrows">Rows</label><div class="range-set"><input id="genrows" type="range" min="1" max="16" step="1"><output id="genrowsOut"></output></div></div><div class="field"><label for="gengap">Joint width</label><div class="range-set"><input id="gengap" type="range" min="0" max="30" step="1"><output id="gengapOut"></output></div></div><div class="field"><label for="genwear">Weathering</label><div class="range-set"><input id="genwear" type="range" min="0" max="100"><output id="genwearOut"></output></div></div><div class="field"><label for="gengrain">Surface grain</label><div class="range-set"><input id="gengrain" type="range" min="0" max="100"><output id="gengrainOut"></output></div></div><p class="hinttext" id="genPatternHint"></p></div>
- <div data-gen-pane="layers" hidden><div class="layer-add"><select id="layerType" aria-label="New layer type"></select><button id="layerAdd" type="button">+ Add layer</button></div><div id="layerList" class="layer-list" aria-label="Layers from bottom to top"></div><p id="layerEmpty" class="hinttext">Add gradients, noise, dirt and other surface details. Layers blend from left to right.</p><div id="layerEdit" hidden><div class="layer-actions"><label><input type="checkbox" id="layerEnabled"> Visible</label><button id="layerUp" type="button" aria-label="Move layer earlier">←</button><button id="layerDown" type="button" aria-label="Move layer later">→</button><button id="layerRemove" type="button">Remove</button></div><div class="field"><label for="layerColor">Color and blend</label><div class="layer-color"><input type="color" id="layerColor"><select id="layerBlend" aria-label="Blend mode"><option value="normal">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="add">Add</option></select></div></div><div class="field"><label for="layerOpacity">Opacity</label><div class="range-set"><input id="layerOpacity" type="range" min="0" max="100"><output id="layerOpacityOut"></output></div></div><div class="field"><label for="layerScale">Frequency</label><div class="range-set"><input id="layerScale" type="range" min="1" max="48"><output id="layerScaleOut"></output></div></div><div class="field" id="layerAngleField"><label for="layerAngle">Direction</label><div class="range-set"><input id="layerAngle" type="range" min="0" max="180" step="15"><output id="layerAngleOut"></output></div></div></div></div>
+ <div data-gen-pane="detail" hidden><div id="materialDetailHeading" class="material-detail-title"></div><div id="materialDetailControls"></div></div>
+ <div data-gen-pane="layers" hidden>
+  <div id="layerStack"><div class="layer-stack-head"><span>Surface stack <span class="layer-count" id="layerCount">0/8</span></span><small>Top layer first</small></div>
+   <div class="layer-add"><select id="layerType" aria-label="New layer type"></select><button id="layerAdd" type="button">+ Add</button></div>
+   <div id="layerList" class="layer-list" aria-label="Layers from top to bottom"></div>
+   <p id="layerEmpty" class="hinttext">Add a layer to build up the surface. Tap a layer to edit it.</p>
+   <div class="layer-base"><span class="base-swatch" id="baseSwatch"></span><span>Base material</span><small id="baseMaterialName"></small></div>
+  </div>
+  <div id="layerEdit" hidden>
+   <div class="layer-edit-head"><button type="button" id="layerBack">‹ Layers</button><strong id="layerEditingTitle"></strong><span id="layerEditingPosition"></span></div>
+   <div class="layer-edit-tabs"><button type="button" data-layer-page="look" aria-pressed="true">Appearance</button><button type="button" data-layer-page="mask" aria-pressed="false">Mask</button><button type="button" data-layer-page="manage" aria-pressed="false">Manage</button></div>
+   <div data-layer-pane="look">
+    <div class="field"><label for="layerColor">Color & blend</label><div class="layer-color"><input type="color" id="layerColor"><select id="layerBlend" aria-label="Blend mode"><option value="normal">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="softlight">Soft light</option><option value="add">Add</option><option value="subtract">Subtract</option></select></div></div>
+    <div class="field"><label for="layerOpacity">Opacity</label><div class="range-set"><input id="layerOpacity" type="range" min="0" max="100"><output id="layerOpacityOut"></output></div></div>
+    <div class="field"><label for="layerScale">Frequency</label><div class="range-set"><input id="layerScale" type="range" min="1" max="48"><output id="layerScaleOut"></output></div></div>
+   </div>
+   <div data-layer-pane="mask" hidden>
+    <div class="field"><label for="layerCoverage">Coverage</label><div class="range-set"><input id="layerCoverage" type="range" min="0" max="100"><output id="layerCoverageOut"></output></div></div>
+    <div class="field"><label for="layerSoftness">Softness</label><div class="range-set"><input id="layerSoftness" type="range" min="0" max="100"><output id="layerSoftnessOut"></output></div></div>
+    <div class="field" id="layerAngleField"><label for="layerAngle">Direction</label><div class="range-set"><input id="layerAngle" type="range" min="0" max="180" step="15"><output id="layerAngleOut"></output></div></div>
+    <div class="field" id="gradientModeField"><label for="layerGradientMode">Gradient</label><select id="layerGradientMode"><option value="repeat">Repeatable</option><option value="linear">Linear (non-tiling)</option></select></div>
+   </div>
+   <div data-layer-pane="manage" hidden>
+    <div class="field"><label for="layerName">Name</label><input id="layerName" type="text" maxlength="36" autocomplete="off"></div>
+    <div class="layer-manage-row"><label><input type="checkbox" id="layerEnabled"> Visible</label><button id="layerDown" type="button" aria-label="Move layer toward top">↑ Up</button><button id="layerUp" type="button" aria-label="Move layer toward base">↓ Down</button></div>
+    <div class="layer-manage-row"><button id="layerDuplicate" type="button">Duplicate</button><button id="layerRemove" type="button">Remove</button></div>
+   </div>
+  </div>
+ </div>
+
 </section>
 
 <section class="section" id="panel-resize" data-inspector><div class="resolution-row"><label for="resolutionRange">Resolution</label><output id="resolutionValue" for="resolutionRange">64 px</output></div><div class="resolution-control"><select hidden aria-label="Output resolution" id="resolution"><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option><option>512</option></select><input id="resolutionRange" type="range" min="0" max="5" step="1" value="2" aria-label="Texture resolution" aria-valuetext="64 pixels"><div class="resolution-ticks"><button type="button" data-resolution="16" aria-pressed="false">16</button><button type="button" data-resolution="32" aria-pressed="false">32</button><button type="button" data-resolution="64" aria-pressed="true">64</button><button type="button" data-resolution="128" aria-pressed="false">128</button><button type="button" data-resolution="256" aria-pressed="false">256</button><button type="button" data-resolution="512" aria-pressed="false">512</button></div></div><div class="resize-options"><div class="field"><label for="sizing">Sizing</label><select id="sizing"><option value="fit">Preserve aspect</option><option value="crop">Square crop</option><option value="stretch">Square stretch</option></select></div><div class="field"><label for="filter">Resampling</label><select id="filter"><option value="smooth">Linear</option><option value="nearest">Nearest</option></select></div></div></section>
@@ -185,7 +241,7 @@ $("presetSelect").addEventListener("change",()=>{if($("presetSelect").value)setP
 function selectPanel(name){if(name!=="palette"&&picking)stopPick();activePanel=name;document.body.classList.toggle("generator-open",name==="generate");setVisibility();document.querySelectorAll("[data-inspector]").forEach(p=>p.hidden=p.id!=="panel-"+name);document.querySelectorAll("button[data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===name)));document.querySelector(".settings-grid").scrollTop=0;}
 document.querySelectorAll("button[data-panel]").forEach(b=>b.addEventListener("click",()=>selectPanel(b.dataset.panel)));
 e.tile.addEventListener("input",schedule);e.zoom.addEventListener("change",()=>{updateZoom();$("options").open=false;});document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setPreset(b.dataset.preset)));function selectView(view){const preview=$("previews"),changed=preview.dataset.view!==view;preview.dataset.view=view;if(changed&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&preview.animate){preview.animate([{opacity:.66},{opacity:1}],{duration:180,easing:"ease-out"});}document.querySelectorAll("button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));updateZoom();}document.querySelectorAll("button[data-view]").forEach(b=>b.addEventListener("click",()=>selectView(b.dataset.view)));
-$("reset").addEventListener("click",()=>{if(genActive){gen={type:gen.type,seed:8241,...materials[gen.type],layers:[]};selectedLayer=-1;genDirty=true;updateGenControls();}e.tile.checked=false;e.zoom.value="fit";setPreset("classic");$("options").open=false;});$("open").addEventListener("click",()=>e.file.click());e.file.addEventListener("change",()=>loadFile(e.file.files[0]));e.sample.addEventListener("change",()=>{if(!e.sample.value)return;job++;e.file.value="";$("error").textContent="";sample(e.sample.value);e.sample.value="";$("options").open=false;});
+$("reset").addEventListener("click",()=>{if(genActive){gen={type:gen.type,seed:8241,...materials[gen.type],layers:[],detail:detailDefaults(gen.type)};selectedLayer=-1;editingLayer=false;genDirty=true;updateGenControls();}e.tile.checked=false;e.zoom.value="fit";setPreset("classic");$("options").open=false;});$("open").addEventListener("click",()=>e.file.click());e.file.addEventListener("change",()=>loadFile(e.file.files[0]));e.sample.addEventListener("change",()=>{if(!e.sample.value)return;job++;e.file.value="";$("error").textContent="";sample(e.sample.value);e.sample.value="";$("options").open=false;});
 const work=$("workspace");work.addEventListener("dragover",ev=>{ev.preventDefault();work.classList.add("drop");});work.addEventListener("dragleave",ev=>{if(!work.contains(ev.relatedTarget))work.classList.remove("drop");});work.addEventListener("drop",ev=>{ev.preventDefault();work.classList.remove("drop");loadFile(ev.dataTransfer.files[0]);});
 function replicatePixels(data,w,h,factor){
  if(!Number.isInteger(factor)||factor<1)throw new Error("Invalid pixel scale");
@@ -229,98 +285,210 @@ const layerDefaults={
  cracks:{name:"Cracks",color:"#2b2927",blend:"multiply",opacity:88,scale:7,angle:0},
  rust:{name:"Rust",color:"#a05b2f",blend:"normal",opacity:70,scale:8,angle:0},
  dust:{name:"Dust",color:"#c4b7a0",blend:"screen",opacity:35,scale:9,angle:0},
- speckles:{name:"Speckles",color:"#34312b",blend:"normal",opacity:65,scale:32,angle:0}
+ speckles:{name:"Speckles",color:"#34312b",blend:"normal",opacity:65,scale:32,angle:0},
+ peel:{name:"Peeling paint",color:"#6a5947",blend:"normal",opacity:65,scale:10,angle:0},
+ edge:{name:"Edge wear",color:"#b1a28d",blend:"screen",opacity:75,scale:14,angle:0},
+ water:{name:"Water streaks",color:"#3f4946",blend:"multiply",opacity:65,scale:7,angle:90},
+ gravel:{name:"Gravel",color:"#79736a",blend:"normal",opacity:70,scale:35,angle:0}
 };
 const frac=x=>x-Math.floor(x), mod=(x,n)=>((x%n)+n)%n, mix=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t), smoothstep=(a,b,x)=>smooth(clamp((x-a)/(b-a),0,1));
 function periodicField(seed,nx,ny=nx){const grid=new Float32Array(nx*ny);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)grid[y*nx+x]=hash2(x,y,seed);return (u,v)=>{let x=frac(u)*nx,y=frac(v)*ny,ix=Math.floor(x),iy=Math.floor(y),fx=smooth(x-ix),fy=smooth(y-iy),a=grid[iy*nx+ix],b=grid[iy*nx+(ix+1)%nx],c=grid[((iy+1)%ny)*nx+ix],d=grid[((iy+1)%ny)*nx+(ix+1)%nx];return mix(mix(a,b,fx),mix(c,d,fx),fy);};}
 const hexRGB=s=>{let n=parseInt(s.slice(1),16);return [n>>16&255,n>>8&255,n&255];};
 let gen={type:"brick",seed:8241,...materials.brick,layers:[]},genActive=true,genDirty=true,genPage="material",selectedLayer=-1;
+const materialDetails={
+ brick:[["Bond offset",50],["Chipped edges",48],["Clay pores",64],["Kiln variation",62]],
+ wood:[["Grain density",53],["Knots",58],["Splits",38],["Growth rings",64]],
+ panel:[["Inset depth",45],["Edge profile",36],["Paint wear",52],["Fasteners",25]],
+ metal:[["Brush texture",58],["Rivets",70],["Corrosion",40],["Dents",42]],
+ concrete:[["Aggregate",66],["Pitting",52],["Hairline cracks",31],["Water stains",49]],
+ asphalt:[["Stone size",43],["Aggregate density",75],["Cracking",42],["Patch variation",55]],
+ road:[["Line width",36],["Dash length",62],["Paint wear",65],["Aggregate",68]],
+ cobble:[["Stone roundness",75],["Irregularity",68],["Surface relief",72],["Moss in joints",26]],
+ tile:[["Glaze variation",45],["Bevel",42],["Chipping",28],["Grout dirt",36]],
+ stone:[["Block irregularity",72],["Fractures",53],["Relief",75],["Mineral layers",40]],
+ dirt:[["Gravel size",42],["Stone coverage",34],["Soil clumps",66],["Damp patches",45]],
+ grass:[["Blade density",72],["Blade length",44],["Bare earth",28],["Color variation",66]],
+ roof:[["Overlap",55],["Edge damage",36],["Surface grit",66],["Weathered tiles",54]],
+ checker:[["Tile variation",32],["Bevel",45],["Edge chips",30],["Dirt",44]],
+ flat:[["Cloud scale",40],["Cloud contrast",0],["Micro detail",0],["Mottling",0]]
+};
+function detailDefaults(type){return materialDetails[type].map(p=>p[1]);}
+function blendChannel(src,c,mode,alpha){src=clamp(src,0,255);c=clamp(c,0,255);let out=mode==="multiply"?src*c/255:mode==="screen"?255-(255-src)*(255-c)/255:mode==="overlay"?(src<128?2*src*c/255:255-2*(255-src)*(255-c)/255):mode==="add"?Math.min(255,src+c):mode==="softlight"?(1-2*c/255)*src*src/255+2*c*src/255:mode==="subtract"?Math.max(0,src-c):c;return mix(src,out,clamp(alpha,0,1));}
 function makeProcedural(g,W=512){
- const rgba=new Uint8ClampedArray(W*W*4), base=hexRGB(g.base),alt=hexRGB(g.alt),joint=hexRGB(g.joint),seed=g.seed,wear=g.wear/100,grain=g.grain/100;
- const rows=(["brick","cobble","roof","checker","stone","wood"].includes(g.type))?Math.max(2,2*Math.round(g.rows/2)):g.rows,cols=g.type==="checker"?Math.max(2,2*Math.round(g.cols/2)):g.cols;
- const pattern=!["concrete","asphalt","road","dirt","grass","flat"].includes(g.type), gap=g.gap/200,coarse=periodicField(seed+1,5),mid=periodicField(seed+2,19),fine=periodicField(seed+3,91),grainField=periodicField(seed+4,124,7),brush=periodicField(seed+5,7,150);
- const layerFns=g.layers.filter(l=>l.enabled).map((l,index)=>{const s=Math.max(1,l.scale),salt=seed+137+l.id*31, n=periodicField(salt,s),n2=periodicField(salt+1,Math.min(128,s*3)),wide=periodicField(salt+2,Math.max(1,Math.round(s/3))),angle=l.angle*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle),color=hexRGB(l.color),op=l.opacity/100;
- // Integer directional frequencies retain periodic gradients and scratches.
- let dx=Math.round(cs),dy=Math.round(sn);if(!dx&&!dy)dx=1;
- const cells=periodicField(salt+3,s,s);
- return {l,n,n2,wide,cells,dx,dy,color,op,s};
+ const rgba=new Uint8ClampedArray(W*W*4),base=hexRGB(g.base),alt=hexRGB(g.alt),joint=hexRGB(g.joint),seed=g.seed,wear=g.wear/100,grain=g.grain/100,T=g.type,params=g.detail||detailDefaults(T),[p1,p2,p3,p4]=params.map(v=>v/100);
+ const rows=(["brick","cobble","roof","checker","stone","wood"].includes(T))?Math.max(2,2*Math.round(g.rows/2)):g.rows,cols=T==="checker"?Math.max(2,2*Math.round(g.cols/2)):g.cols;
+ const patterned=!["concrete","asphalt","road","dirt","grass","flat"].includes(T),gap=g.gap/200;
+ const field=(k,nx,ny=nx)=>periodicField(seed+k,nx,ny);
+ const broad=field(1,4),cloud=field(2,9),mid=field(3,27),fine=field(4,83),micro=field(5,Math.min(256,Math.max(72,W>>1))),warpX=field(6,12),warpY=field(7,12),vertical=field(8,24,5),horizontal=field(9,5,33),grainField=field(10,136,8),brush=field(11,8,180);
+ const aggregateSize=Math.max(12,Math.round(88-58*p1)),aggregate=field(12,aggregateSize),aggregateDetail=field(13,Math.min(160,aggregateSize*2)),crackField=field(14,13),knots=field(15,cols*2,rows*3),flatCloud=field(16,Math.max(2,Math.round(2+p1*22)));
+ const layerFns=g.layers.filter(l=>l.enabled).map(l=>{const s=Math.max(1,l.scale),salt=seed+137+(l.maskSeed??l.id)*31,n=periodicField(salt,s),n2=periodicField(salt+1,Math.min(144,s*3)),wide=periodicField(salt+2,Math.max(1,Math.round(s/3))),angle=l.angle*Math.PI/180,color=hexRGB(l.color),op=l.opacity/100,coverage=(l.coverage??55)/100,soft=(l.softness??45)/100;
+ let dx=Math.round(Math.cos(angle)*3),dy=Math.round(Math.sin(angle)*3);if(!dx&&!dy)dx=1;
+ return {l,n,n2,wide,dx,dy,color,op,s,coverage,soft};
  });
  for(let y=0;y<W;y++)for(let x=0;x<W;x++){
-  const u=(x+.5)/W,v=(y+.5)/W,n=coarse(u,v),m=mid(u,v),f=fine(u,v),pixel=hash2(x,y,seed+8),variation=(n-.5)*.45+(m-.5)*.3;
-  let t=clamp(.32+variation*wear,0,1),dim=0,mask=0,edgeShade=0,detail=0;
-  if(pattern){
-   const row=Math.floor(v*rows),stagger=["brick","cobble","stone","roof","wood"].includes(g.type)?(row%2)*.5:0,px=u*cols+stagger,py=v*rows,ix=mod(Math.floor(px),cols),fx=frac(px),fy=frac(py),cell=hash2(ix,row,seed+9);
-   const warp=(g.type==="cobble"||g.type==="stone")?(m-.5)*.09*wear:0;
-   let ex=Math.min(fx,1-fx)+warp,ey=Math.min(fy,1-fy)+warp,edge=Math.min(ex,ey),bevel=Math.max(.012,gap*.8);
-   if(g.type==="cobble"){const radius=.16,corner=Math.hypot(Math.max(0,radius-ex),Math.max(0,radius-ey));edge=Math.min(edge,radius-corner);}
-   if(g.type==="wood")edge=Math.min(ex,ey*.65);
-   mask=gap>0?1-smoothstep(gap*.7,gap+bevel*.4,edge):0;
-   edgeShade=(1-smoothstep(gap,gap+bevel*1.8,edge))*(fy<.5||fx<.15?19:-29)*(1-mask);
-   t=g.type==="checker"?(ix+row)%2:clamp(.12+cell*.68+variation*wear,0,1);
-   if(g.type==="wood"){const grainWave=Math.sin((u*cols*12+grainField(u,v)*1.4)*Math.PI*2);detail=grainWave*12*grain+(grainField(u,v)-.5)*35*grain;}
-   else if(g.type==="metal"){detail=(brush(u,v)-.5)*30*grain;const rx=Math.min(Math.abs(fx-.11),Math.abs(fx-.89)),ry=Math.min(Math.abs(fy-.11),Math.abs(fy-.89)),r=Math.hypot(rx,ry);if(r<.055)detail+=r<.024?28:-35;}
-   else if(g.type==="panel"){const inner=Math.min(ex,ey);detail+=inner>.12&&inner<.15?-15:0;}
-   else if(g.type==="roof"){detail+=(.5-fy)*27;edgeShade-=fy<.12?15:0;}
-  }else if(g.type==="road"){
-   const line=Math.min(Math.abs(u-.5),Math.min(u,1-u)),dash=frac(v*rows);
-   t=line<.018&&dash<.59?clamp(.9-wear*(1-f)*.4,0,1):.065+variation*.18;
-  }else {t=clamp(.24+variation*wear*1.9,0,1);}
-  if(g.type==="asphalt"||g.type==="dirt"||g.type==="grass"||g.type==="road")detail+=(pixel-.5)*44*grain+(f-.5)*38*grain;
-  else detail+=(pixel-.5)*25*grain+(f-.5)*25*grain;
-  dim=detail+edgeShade+(n-.5)*50*wear+(m-.5)*26*wear;
-  let r=mix(mix(base[0],alt[0],t)+dim,joint[0]+detail*.5,mask),gg=mix(mix(base[1],alt[1],t)+dim,joint[1]+detail*.5,mask),b=mix(mix(base[2],alt[2],t)+dim,joint[2]+detail*.5,mask);
-  for(const z of layerFns){
-   const {l,n,n2,wide,dx,dy,color,op,s}=z,a=n(u,v),q=n2(u,v),w=wide(u,v);let alpha=0,shift=0;
-   switch(l.type){
-    case "gradient":alpha=(.5-.5*Math.cos(2*Math.PI*(u*dx+v*dy)*Math.max(1,Math.round(s))))*op;break;
-    case "noise":alpha=op;shift=(a-.5)*170+(q-.5)*55;break;
-    case "stains":alpha=smoothstep(.44,.77,a*.7+w*.3)*op;break;
-    case "scratches":{let line=frac((u*dx+v*dy)*s+q*.18);alpha=(1-smoothstep(.008,.045,Math.min(line,1-line)))*smoothstep(.46,.75,w)*op;break;}
-    case "moss":alpha=smoothstep(.44,.72,a*.76+q*.24)*op*(pattern?.35+.65*mask+.28*(1-mask):1);shift=(q-.5)*32;break;
-    case "cracks":{const contour=Math.abs(a-.5);alpha=(1-smoothstep(.009,.036,contour))*smoothstep(.23,.6,w)*op;break;}
-    case "rust":alpha=smoothstep(.37,.68,a*.65+q*.35)*op;shift=(q-.5)*55;break;
-    case "dust":alpha=smoothstep(.27,.7,a*.5+q*.5)*op;break;
-    case "speckles":alpha=(q>.66?clamp((q-.66)*5,0,1):0)*op;break;
+  const u=(x+.5)/W,v=(y+.5)/W,n=broad(u,v),m=cloud(u,v),wx=warpX(u,v)-.5,wy=warpY(u,v)-.5,uu=u+wx*.021,vv=v+wy*.021,a=mid(uu,vv),f=fine(uu,vv),q=micro(u,v),pix=hash2(x,y,seed+8);
+  const fb=(n-.5)*.55+(m-.5)*.48+(a-.5)*.31,tex=(f-.5)*.48+(q-.5)*.37+(pix-.5)*.15;
+  const pit=smoothstep(.76,.91,q*.64+f*.36),flake=smoothstep(.62,.82,a*.5+f*.5),stain=smoothstep(.54,.78,m*.64+a*.36),crack=Math.abs(crackField(uu+wx*.016,vv+wy*.016)-.5);
+  let t=clamp(.24+fb*wear,0,1),shade=0,mask=0,relief=0,detail=0,accent=0,accentR=0,accentG=0,accentB=0;
+  if(patterned){
+   const irregular=T==="stone"?p1:T==="cobble"?p2:T==="brick"?p2:T==="roof"?p2:T==="tile"||T==="checker"?p3:T==="wood"?p3:.1;
+   // Warp the seam coordinates before looking up a cell. Periodic fields and wrapped
+   // cell indices prevent the geometry from jumping at either texture boundary.
+   const edgeWarp=irregular*(T==="wood"?.012:T==="metal"||T==="panel"?.006:.030);
+   const pu=u+wx*edgeWarp+(f-.5)*edgeWarp*.13,pv=v+wy*edgeWarp+(f-.5)*edgeWarp*.11;
+   const py=pv*rows,rawRow=Math.floor(py),row=mod(rawRow,rows),stagger=T==="brick"?p1: ["cobble","stone","roof","wood"].includes(T)?.5:0,px=pu*cols+(row%2)*stagger,ix=mod(Math.floor(px),cols),fx=frac(px),fy=frac(py),cell=hash2(ix,row,seed+9),cell2=hash2(ix,row,seed+10);
+   let ex=Math.min(fx,1-fx),ey=Math.min(fy,1-fy),edge=Math.min(ex,ey);
+   let chip=(f-.5)*.042*irregular+Math.max(0,a-.62)*.18*irregular;
+   if(T==="cobble"||T==="stone"){const radius=T==="cobble"?.04+p1*.29:.025+p1*.11;if(ex<radius&&ey<radius)edge=Math.min(edge,radius-Math.hypot(radius-ex,radius-ey));}
+   if(T==="wood")edge=Math.min(ex,ey*.63);
+   edge-=chip;
+   const bevel=T==="tile"||T==="checker"?mix(.012,.10,p2):T==="panel"?mix(.01,.09,p2):T==="stone"?mix(.025,.13,p3):T==="cobble"?mix(.02,.12,p3):Math.max(.018,gap*.65);
+   mask=gap>0?1-smoothstep(Math.max(0,gap*.60),gap+.013+bevel*.28,edge):0;
+   const near=1-smoothstep(gap*.8,gap+bevel*1.65,edge),normal=ex<ey?(fx<.5?1:-1):(fy<.5?1:-1);
+   relief=near*(normal>0?15:-26)*(1-mask)*(T==="stone"||T==="cobble"?1.0:.8);
+   const tone=T==="checker"?(ix+row)%2:clamp(.16+(cell-.28)*.52+fb*.34*wear,0,1);
+   t=tone;
+   switch(T){
+    case "brick":
+     t=clamp(.16+cell*p4*.78+fb*.54,0,1);detail=tex*(22+grain*32)-pit*(14+p3*44)+flake*p3*9;relief*=.8+p2*.4;shade-=(1-smoothstep(gap,gap+.045,edge))*stain*13*wear;break;
+    case "wood":{
+     const k=knots(u,v),knotMask=smoothstep(.65,.88,k)*p2,knotDist=Math.hypot((fx-cell*.6-.16)*1.6,(fy-cell2*.6-.2)*.7);
+     const rings=Math.sin(2*Math.PI*((u*cols*(7+p1*29))+(grainField(u,v)-.5)*1.45+p2*Math.sin(knotDist*25)*knotMask+(vertical(u,v)-.5)*1.4));
+     const ringHard=Math.pow((rings+1)*.5,4);
+     detail=(grainField(u,v)-.5)*36+ringHard*(-8-p4*24)+tex*18;
+     detail-=smoothstep(.76,.92,grainField(u,v))*p3*30;detail-=Math.exp(-knotDist*22)*p2*62;
+     t=clamp(.13+cell*.67+fb*.36+ringHard*.10*p4,0,1);break;}
+    case "metal":{
+     detail=(brush(u,v)-.5)*p1*42+tex*17+(a-.5)*p4*28;
+     const rx=Math.min(Math.abs(fx-.105),Math.abs(fx-.895)),ry=Math.min(Math.abs(fy-.105),Math.abs(fy-.895)),rr=Math.hypot(rx,ry),rivet=.012+p2*.038;
+     if(p2>.01&&rr<rivet*1.45){detail+=rr<rivet*.48?26:rr<rivet?(-19+(rx<ry?12:0)):-25;}
+     accent=smoothstep(.48,.78,m*.45+a*.34+f*.21)*p3*.65;accentR=141+f*20;accentG=77+f*15;accentB=40+q*12;
+     break;}
+    case "panel":{
+     const inner=Math.min(ex,ey),inset=.08+p1*.19;detail+=(1-smoothstep(.008,.028,Math.abs(inner-inset)))*(inner<inset?-22:17)*p1;
+     accent=smoothstep(.59,.80,a*.45+f*.55)*p3*(near*.6+.25);accentR=joint[0]*1.45;accentG=joint[1]*1.45;accentB=joint[2]*1.45;
+     const rx=Math.min(Math.abs(fx-.06),Math.abs(fx-.94)),ry=Math.min(Math.abs(fy-.06),Math.abs(fy-.94));if(p4>.01&&Math.hypot(rx,ry)<.012+p4*.03)detail-=38;break;}
+    case "cobble":
+     t=clamp(.10+cell*.72+fb*.48,0,1);detail=tex*41+fb*25-pit*31;relief*=.4+1.4*p3;accent=smoothstep(.41,.72,a*.7+f*.3)*p4*clamp(mask+near*.5,0,1);accentR=75;accentG=88;accentB=42;break;
+    case "stone":
+     t=clamp(.18+cell*.56+fb*.8,0,1);detail=tex*42+fb*p3*40-(1-smoothstep(.005,.019,crack))*p2*46*(1-mask);detail+=Math.sin((v*rows*(3+p4*8)+a)*6.283)*p4*12;relief*=.5+p3;break;
+    case "tile":case "checker":
+     if(T==="tile")t=clamp(.20+(cell-.5)*p1*.9+fb*p1*.6,0,1);else if(p1>0)detail+=(cell-.5)*p1*22;
+     detail+=tex*12+flake*p1*10-near*pit*p3*34;shade-=stain*p4*22*(.42+near);break;
+    case "roof":
+     relief+=(.5-fy)*p1*44-42*p1*Math.exp(-fy*22)+12*p1*Math.exp(-Math.pow((fy-.12)*15,2));detail=tex*(14+p3*38)-pit*p3*28;shade-=smoothstep(.5,.8,a*.6+n*.4)*p4*34;t=clamp(.12+cell*p4*.72+fb*.4,0,1);break;
    }
-   const blend=(src,c)=>{src=clamp(src,0,255);c=clamp(c+shift,0,255);let out=l.blend==="multiply"?src*c/255:l.blend==="screen"?255-(255-src)*(255-c)/255:l.blend==="overlay"?(src<128?2*src*c/255:255-2*(255-src)*(255-c)/255):l.blend==="add"?Math.min(255,src+c):c;return mix(src,out,clamp(alpha,0,1));};
-   r=blend(r,color[0]);gg=blend(gg,color[1]);b=blend(b,color[2]);
+  }else{
+   const agg=aggregate(uu,vv),agg2=aggregateDetail(uu,vv),pebbles=smoothstep(.60,.79,agg*.72+agg2*.28),smallCrack=1-smoothstep(.005,.022,crack),damp=smoothstep(.46,.82,m*.7+a*.3);
+   switch(T){
+    case "concrete":t=clamp(.15+fb*.84,0,1);detail=tex*31+(pebbles-.23)*p1*29-pit*p2*70-smallCrack*p3*42;shade-=damp*p4*31+(vertical(u,v)-.5)*p4*13;break;
+    case "asphalt":detail=tex*44+pebbles*p2*(32+27*agg2)-pit*19-smallCrack*p3*46;shade-=stain*p4*25;break;
+    case "road":{
+     const line=Math.min(Math.abs(u-.5),Math.min(u,1-u)),dash=frac(v*rows),width=.006+p1*.055,paint=(1-smoothstep(width*.75,width*1.12,line))*(1-smoothstep(Math.max(.025,p2-.035),Math.max(.065,p2+.035),dash));
+     const damaged=1-p3*smoothstep(.40,.77,a*.4+f*.6);t=paint*damaged;detail=tex*(25+p4*31)+pebbles*p4*35-smallCrack*wear*30;break;}
+    case "dirt":t=clamp(.15+fb*p3*1.8,0,1);detail=tex*44+(pebbles>.50-p2*.4?pebbles*(22+agg2*30)*p2:0)+(a-.5)*p3*28-pit*16;shade-=damp*p4*45;break;
+    case "grass":{
+     const blade=grainField(u+wx*.02,v),bladeFine=fieldBlade(u,v,blade,q,cols,seed);
+     t=clamp(.15+fb*p4*1.7,0,1);detail=(blade-.5)*p1*42+bladeFine*p2*22+tex*28;
+     accent=smoothstep(.54-p3*.32,.74-p3*.2,m*.55+a*.45)*p3;accentR=joint[0]*1.75;accentG=joint[1]*1.52;accentB=joint[2]*1.45;break;}
+    case "flat":t=clamp(.15+(flatCloud(u,v)-.5)*p2*1.8,0,1);detail=tex*p3*48+fb*p4*42;break;
+   }
+  }
+  shade+=detail+relief+fb*wear*44+tex*grain*25;
+  let r=mix(mix(base[0],alt[0],t)+shade,joint[0]+detail*.38+tex*18,mask),gg=mix(mix(base[1],alt[1],t)+shade,joint[1]+detail*.38+tex*18,mask),b=mix(mix(base[2],alt[2],t)+shade,joint[2]+detail*.38+tex*18,mask);
+  if(accent){r=mix(r,accentR,accent);gg=mix(gg,accentG,accent);b=mix(b,accentB,accent);}
+  for(const z of layerFns){
+   const {l,n,n2,wide,dx,dy,color,op,s,coverage,soft}=z,A=n(uu,vv),Q=n2(uu,vv),H=wide(u,v),threshold=.84-coverage*.64,softness=.025+soft*.25;let alpha=0,shift=0;const natural=A*.56+Q*.28+H*.16;
+   const cov=z=>smoothstep(threshold,threshold+softness,z);
+   switch(l.type){
+    case "gradient":{const angle=l.angle*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle);let D=(l.gradientMode==="linear")?clamp(.5+(u-.5)*cs+(v-.5)*sn,0,1):(1-Math.cos(2*Math.PI*(u*dx/3+v*dy/3)*Math.max(1,s)))*.5; // periodic mode uses integer direction below
+     if(l.gradientMode!=="linear")D=(1-Math.cos(2*Math.PI*(u*dx+v*dy)*Math.max(1,Math.round(s/3))))*.5;
+     alpha=op*cov(D);break;}
+    case "noise":alpha=op*mix(.2,1,coverage);shift=(A-.5)*138+(Q-.5)*65;break;
+    case "stains":alpha=cov(natural)*op;shift=(Q-.5)*25;break;
+    case "scratches":{const line=frac((u*dx+v*dy)*Math.max(1,Math.round(s/3))+Q*.10);alpha=(1-smoothstep(.006,.009+soft*.036,Math.min(line,1-line)))*cov(H)*op;break;}
+    case "moss":alpha=cov(natural)*op*(patterned?.53+.47*mask:1);shift=(Q-.5)*61;break;
+    case "cracks":alpha=(1-smoothstep(.004,.007+soft*.035,Math.abs(A-.5)))*cov(H)*op;break;
+    case "rust":alpha=cov(natural)*op;shift=(Q-.5)*91-(f-.5)*23;break;
+    case "dust":alpha=cov(A*.44+Q*.56)*op;break;
+    case "speckles":alpha=cov(Q)*op;shift=(pix-.5)*32;break;
+    case "peel":alpha=cov(A*.44+Q*.56)*op;shift=(f-.5)*38;break;
+    case "edge":alpha=patterned?clamp((1-mask)*Math.max(0,Math.abs(relief)/33)*cov(Q)*op,0,1):cov(natural)*op*.35;break;
+    case "water":{let streak=vertical(u+wx*.009,v)*.7+A*.30;alpha=cov(streak)*op;shift=(Q-.5)*20;break;}
+    case "gravel":alpha=cov(Q*.65+A*.35)*op;shift=(Q-.5)*70;break;
+   }
+   r=blendChannel(r,color[0]+shift,l.blend,alpha);gg=blendChannel(gg,color[1]+shift,l.blend,alpha);b=blendChannel(b,color[2]+shift,l.blend,alpha);
   }
   const i=(y*W+x)*4;rgba[i]=r;rgba[i+1]=gg;rgba[i+2]=b;rgba[i+3]=255;
  }
  return rgba;
 }
+function fieldBlade(u,v,blade,q,cols,seed){return Math.sin(6.283*(u*124+v*17+blade*.9))*(.35+.65*q);}
 let layerSerial=0;
 function regenerate(){if(!genActive||!genDirty)return;const W=Math.max(256,+e.resolution.value);source.width=source.height=W;source.getContext("2d").putImageData(new ImageData(makeProcedural(gen,W),W,W),0,0);originalW=originalH=W;filename=gen.type+"-"+gen.seed;$("fileinfo").textContent=filename+".png";genDirty=false;}
 function genChange(){genActive=true;genDirty=true;job++;$("genResume").hidden=true;$("error").textContent="";schedule();}
+let layerPage="look",editingLayer=false;
+function materialDetailsUI(){
+ const ds=materialDetails[gen.type];if(!Array.isArray(gen.detail))gen.detail=detailDefaults(gen.type);
+ $("materialDetailHeading").textContent=materials[gen.type].label+" · surface detail";
+ $("materialDetailControls").replaceChildren(...ds.map(([label,def],i)=>{
+  const row=document.createElement("div"),lab=document.createElement("label"),group=document.createElement("div"),input=document.createElement("input"),out=document.createElement("output");
+  row.className="field";group.className="range-set";lab.textContent=label;lab.htmlFor="materialDetail"+i;input.type="range";input.id=lab.htmlFor;input.min=0;input.max=100;input.value=gen.detail[i];out.textContent=input.value+"%";input.setAttribute("aria-label",label);
+  input.addEventListener("input",()=>{gen.detail[i]=+input.value;out.textContent=input.value+"%";genChange();});group.append(input,out);row.append(lab,group);return row;
+ }));
+}
 function updateGenControls(){
  $("materialType").value=gen.type;$("genSeed").value=gen.seed;
  for(const key of ["base","alt","joint","cols","rows","gap","wear","grain"]){const el=$("gen"+key);el.value=gen[key];const out=$("gen"+key+"Out");if(out)out.textContent=gen[key]+(["cols","rows"].includes(key)?"":"%");}
- const flat=["concrete","asphalt","road","dirt","grass","flat"].includes(gen.type);$("gencols").closest(".field").hidden=flat;$("genrows").closest(".field").hidden=flat&&gen.type!=="road";$("gengap").closest(".field").hidden=flat;$("genjoint").closest("label").hidden=flat;
- $("genPatternHint").textContent=flat?"Surface detail rather than a repeating block pattern.":gen.type==="checker"||["brick","cobble","roof","stone","wood"].includes(gen.type)?"Repeats are rounded to preserve staggered tiling.":"Repeat the pattern across the texture.";
- $("genResume").hidden=genActive;refreshLayers();
+ const flat=["concrete","asphalt","road","dirt","grass","flat"].includes(gen.type);
+ $("gencols").closest(".field").hidden=flat;$("genrows").closest(".field").hidden=flat&&gen.type!=="road";$("gengap").closest(".field").hidden=flat;$("genjoint").closest("label").hidden=flat&&gen.type!=="grass";
+ $("genPatternHint").textContent=flat?"Finish the surface in Detail.":gen.type==="checker"||["brick","cobble","roof","stone","wood"].includes(gen.type)?"Even repeats preserve the pattern when tiled.":"Adjust the repeating pattern.";
+ $("genResume").hidden=genActive;materialDetailsUI();refreshLayers();
 }
+function eyeIcon(enabled){return enabled?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M3 12s3.6-6 9-6c5.4 0 9 6 9 6a20 20 0 0 1-2.6 3.1M6.7 16.7c1.5.9 3.3 1.3 5.3 1.3"/><path d="M9.4 9.4a3.7 3.7 0 0 0 5.2 5.2"/></svg>';}
+function layerAction(label,text,fn,disabled=false){const b=document.createElement("button");b.type="button";b.textContent=text;b.setAttribute("aria-label",label);b.title=label;b.disabled=disabled;b.addEventListener("click",fn);return b;}
+function moveLayer(i,delta){const next=i+delta;if(next<0||next>=gen.layers.length)return;const selected=gen.layers[selectedLayer]?.id;[gen.layers[next],gen.layers[i]]=[gen.layers[i],gen.layers[next]];selectedLayer=gen.layers.findIndex(l=>l.id===selected);refreshLayers();genChange();}
+function openLayer(index,page="look"){selectedLayer=index;editingLayer=true;setLayerPage(page);refreshLayers();document.querySelector(".settings-grid").scrollTop=0;}
+function closeLayer(){editingLayer=false;refreshLayers();document.querySelector(".settings-grid").scrollTop=0;}
+function setLayerPage(name){layerPage=name;document.querySelectorAll("[data-layer-page]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layerPage===name)));document.querySelectorAll("[data-layer-pane]").forEach(b=>b.hidden=b.dataset.layerPane!==name);document.querySelector(".settings-grid").scrollTop=0;}
 function refreshLayers(){
- $("layerList").replaceChildren(...gen.layers.map((l,i)=>{let b=document.createElement("button");b.type="button";b.className="layer-chip";b.setAttribute("aria-pressed",String(i===selectedLayer));b.textContent=(l.enabled?"● ":"○ ")+layerDefaults[l.type].name;b.addEventListener("click",()=>{selectedLayer=i;refreshLayers();});return b;}));
- const l=gen.layers[selectedLayer];$("layerEdit").hidden=!l;$("layerEmpty").hidden=!!l;$("layerAdd").disabled=gen.layers.length>=8;
- if(!l)return;
- $("layerColor").value=l.color;$("layerBlend").value=l.blend;$("layerOpacity").value=l.opacity;$("layerScale").value=l.scale;$("layerAngle").value=l.angle;$("layerEnabled").checked=l.enabled;
- $("layerOpacityOut").textContent=l.opacity+"%";$("layerScaleOut").textContent=l.scale;$("layerAngleOut").textContent=l.angle+"°";$("layerAngleField").hidden=!["gradient","scratches"].includes(l.type);
- $("layerUp").disabled=selectedLayer===0;$("layerDown").disabled=selectedLayer===gen.layers.length-1;
+ $("layerCount").textContent=gen.layers.length+"/8";$("layerAdd").disabled=gen.layers.length>=8;$("layerEmpty").hidden=gen.layers.length>0;$("baseMaterialName").textContent=materials[gen.type].label;$("baseSwatch").style.background=gen.base;
+ const list=gen.layers.map((l,i)=>{
+  const row=document.createElement("div");row.className="layer-row"+(l.enabled?"":" is-hidden");
+  const eye=layerAction((l.enabled?"Hide ":"Show ")+l.name,"",()=>{l.enabled=!l.enabled;refreshLayers();genChange();});eye.innerHTML=eyeIcon(l.enabled);eye.setAttribute("aria-pressed",String(l.enabled));
+  const edit=layerAction("Edit "+l.name,"",()=>openLayer(i));edit.className="layer-open";const dot=document.createElement("span");dot.className="layer-color-dot";dot.style.background=l.color;const copy=document.createElement("span"),title=document.createElement("strong"),sub=document.createElement("small");copy.className="layer-text";title.textContent=l.name;sub.textContent=layerDefaults[l.type].name+" · "+l.opacity+"%";copy.append(title,sub);edit.append(dot,copy);
+  const up=layerAction("Move "+l.name+" up","↑",()=>moveLayer(i,1),i===gen.layers.length-1),down=layerAction("Move "+l.name+" down","↓",()=>moveLayer(i,-1),i===0);
+  row.append(eye,edit,up,down);return row;
+ });
+ $("layerList").replaceChildren(...list.reverse());
+ const l=gen.layers[selectedLayer];if(!l)editingLayer=false;
+ $("layerEdit").hidden=!editingLayer;$("layerStack").hidden=editingLayer;
+ if(!l||!editingLayer)return;
+ $("layerEditingTitle").textContent=l.name;$("layerEditingPosition").textContent=(gen.layers.length-selectedLayer)+"/"+gen.layers.length;
+ $("layerName").value=l.name;$("layerColor").value=l.color;$("layerBlend").value=l.blend;$("layerOpacity").value=l.opacity;$("layerScale").value=l.scale;$("layerAngle").value=l.angle;$("layerEnabled").checked=l.enabled;$("layerCoverage").value=l.coverage??55;$("layerSoftness").value=l.softness??45;$("layerGradientMode").value=l.gradientMode||"repeat";
+ for(const key of ["Opacity","Coverage","Softness","Scale","Angle"])$("layer"+key+"Out").textContent=$("layer"+key).value+(key==="Angle"?"°":key==="Scale"?"":"%");
+ $("layerAngleField").hidden=!["gradient","scratches"].includes(l.type);$("gradientModeField").hidden=l.type!=="gradient";
+ $("layerUp").disabled=selectedLayer===0;$("layerDown").disabled=selectedLayer===gen.layers.length-1;$("layerDuplicate").disabled=gen.layers.length>=8;
 }
-function selectMaterial(t){if(!materials[t])return;gen={...gen,...materials[t],type:t};updateGenControls();genChange();}
-function setGenPage(p){genPage=p;document.querySelectorAll("[data-gen-page]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.genPage===p)));document.querySelectorAll("[data-gen-pane]").forEach(b=>b.hidden=b.dataset.genPane!==p);document.querySelector(".settings-grid").scrollTop=0;}
+function selectMaterial(t){if(!materials[t])return;gen={...gen,...materials[t],type:t,detail:detailDefaults(t)};updateGenControls();genChange();}
+function setGenPage(p){genPage=p;document.querySelectorAll("[data-gen-page]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.genPage===p)));document.querySelectorAll("[data-gen-pane]").forEach(b=>b.hidden=b.dataset.genPane!==p);if(p==="layers")refreshLayers();document.querySelector(".settings-grid").scrollTop=0;}
 function initGenerator(){
  $("materialType").replaceChildren(...Object.entries(materials).map(([value,p])=>new Option(p.label,value)));
  $("layerType").replaceChildren(...Object.entries(layerDefaults).map(([value,p])=>new Option(p.name,value)));
  $("materialType").addEventListener("change",ev=>selectMaterial(ev.target.value));$("genSeed").addEventListener("change",ev=>{gen.seed=clamp(Math.floor(Number(ev.target.value)||0),0,999999999);ev.target.value=gen.seed;genChange();});
  $("randomSeed").addEventListener("click",()=>{gen.seed=Math.floor(Math.random()*999999999);$("genSeed").value=gen.seed;genChange();});
  $("genResume").addEventListener("click",()=>{genChange();selectView("converted");});
+ $("compactPreview").addEventListener("click",()=>{const compact=document.body.classList.toggle("preview-compact");$("compactPreview").setAttribute("aria-pressed",String(compact));$("compactPreview").textContent=compact?"Expand":"Shrink";$("compactPreview").setAttribute("aria-label",compact?"Expand preview":"Shrink preview to make room for controls");requestAnimationFrame(updateZoom);});
  for(const key of ["base","alt","joint","cols","rows","gap","wear","grain"]){$("gen"+key).addEventListener("input",ev=>{gen[key]=["base","alt","joint"].includes(key)?ev.target.value:+ev.target.value;const out=$("gen"+key+"Out");if(out)out.textContent=gen[key]+(["cols","rows"].includes(key)?"":"%");genChange();});}
  document.querySelectorAll("[data-gen-page]").forEach(b=>b.addEventListener("click",()=>setGenPage(b.dataset.genPage)));
- $("layerAdd").addEventListener("click",()=>{if(gen.layers.length>=8)return;const type=$("layerType").value;gen.layers.push({...layerDefaults[type],id:++layerSerial,type,enabled:true});selectedLayer=gen.layers.length-1;refreshLayers();genChange();});
- $("layerRemove").addEventListener("click",()=>{if(selectedLayer<0)return;gen.layers.splice(selectedLayer,1);selectedLayer=Math.min(selectedLayer,gen.layers.length-1);refreshLayers();genChange();});
- for(const [id,delta] of [["layerUp",-1],["layerDown",1]])$(id).addEventListener("click",()=>{const next=selectedLayer+delta;if(next<0||next>=gen.layers.length)return;[gen.layers[next],gen.layers[selectedLayer]]=[gen.layers[selectedLayer],gen.layers[next]];selectedLayer=next;refreshLayers();genChange();});
- for(const key of ["Color","Blend","Opacity","Scale","Angle","Enabled"]){const el=$("layer"+key);el.addEventListener("input",()=>{const l=gen.layers[selectedLayer];if(!l)return;const k=key.toLowerCase();l[k]=key==="Enabled"?el.checked:["Opacity","Scale","Angle"].includes(key)?+el.value:el.value;const out=$("layer"+key+"Out");if(out)out.textContent=el.value+(key==="Opacity"?"%":key==="Angle"?"°":"");if(key==="Enabled")refreshLayers();genChange();});}
+ document.querySelectorAll("[data-layer-page]").forEach(b=>b.addEventListener("click",()=>setLayerPage(b.dataset.layerPage)));
+ $("layerBack").addEventListener("click",closeLayer);
+ $("layerAdd").addEventListener("click",()=>{if(gen.layers.length>=8)return;const type=$("layerType").value;gen.layers.push({...layerDefaults[type],id:++layerSerial,type,enabled:true,maskSeed:layerSerial,coverage:55,softness:45,gradientMode:"repeat"});openLayer(gen.layers.length-1);genChange();});
+ $("layerRemove").addEventListener("click",()=>{if(selectedLayer<0)return;gen.layers.splice(selectedLayer,1);selectedLayer=-1;closeLayer();genChange();});
+ $("layerDuplicate").addEventListener("click",()=>{if(gen.layers.length>=8||selectedLayer<0)return;const current=gen.layers[selectedLayer];gen.layers.splice(selectedLayer+1,0,{...current,id:++layerSerial,maskSeed:current.maskSeed??current.id,name:(current.name+" copy").slice(0,36)});openLayer(selectedLayer+1,"manage");genChange();});
+ $("layerUp").addEventListener("click",()=>moveLayer(selectedLayer,-1));$("layerDown").addEventListener("click",()=>moveLayer(selectedLayer,1));
+ $("layerName").addEventListener("change",()=>{const l=gen.layers[selectedLayer];if(!l)return;l.name=$("layerName").value.trim().slice(0,36)||layerDefaults[l.type].name;refreshLayers();});
+ for(const key of ["Color","Blend","Opacity","Scale","Angle","Coverage","Softness","Enabled","GradientMode"]){const el=$("layer"+key);el.addEventListener("input",()=>{const l=gen.layers[selectedLayer];if(!l)return;const k=key==="GradientMode"?"gradientMode":key.toLowerCase();l[k]=key==="Enabled"?el.checked:["Opacity","Scale","Angle","Coverage","Softness"].includes(key)?+el.value:el.value;const out=$("layer"+key+"Out");if(out)out.textContent=el.value+(key==="Angle"?"°":key==="Scale"?"":"%");genChange();});}
  updateGenControls();setGenPage("material");e.resolution.value="128";selectPanel("generate");selectView("converted");render();
 }
 
