@@ -139,7 +139,7 @@ button:active:not(:disabled),summary:active{transform:scale(.96)}
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2h7v2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 11V4m0 7h7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol><symbol id="i-resize" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2c1.5 0 2.2-1.5 1.3-2.6-.7-.9-.3-2.2.9-2.2h2A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="16" cy="8.5" r=".8"/><circle cx="17.8" cy="12.8" r=".8"/></symbol><symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-dither" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r=".8"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r=".8"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r=".8"/><circle cx="19" cy="19" r="1.5"/></g></symbol><symbol id="i-tile" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pick" viewBox="0 0 24 24"><path d="m14 4 6 6m-2-8 4 4-4 4-3-3-10 10v3h3L18 10M13 6l5 5"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-fx" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="3.5"/></symbol></svg>
-<header class="topbar"><div class="header-left"><button class="icon-button" id="open" type="button" aria-label="Open image" title="Open image"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"><a class="brand" href="https://luci0n.github.io/crowpsx/" target="_blank" rel="noopener">CrowBite</a></div><div class="titleblock"><h1>Texture</h1><span class="version">2.5</span></div><div class="header-right"><details class="menu" id="options"><summary aria-label="More options" title="More options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></summary><div class="menu-content"><h2>Texture settings</h2><div class="menu-row"><label for="sample">Sample</label><select id="sample" aria-label="Sample texture"><option value="">Samples</option><option value="brick">Brick</option><option value="concrete">Concrete</option><option value="metal">Metal</option><option value="wood">Wood</option></select></div><div class="menu-row"><label for="presetSelect">Preset</label><select id="presetSelect" aria-label="Preset"><option value="subtle">Subtle</option><option value="classic" selected>Classic</option><option value="harsh">Harsh</option><option value="">Custom</option></select></div><div class="menu-row"><label for="zoom">Zoom</label><select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option></select></div><button id="reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span></button><div class="menu-links"><strong>CrowPSX for Unity</strong><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener">Unity Asset Store <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://www.fab.com/listings/6b51db7e-d3c2-43a4-b55e-5afc7240f7ad" target="_blank" rel="noopener">Fab <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" target="_blank" rel="noopener">Rendering notes <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div></div></details><button class="head-export" id="export" type="button" aria-label="Export PNG" title="Export PNG"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Export</span></button></div></header>
+<header class="topbar"><div class="header-left"><button class="icon-button" id="open" type="button" aria-label="Open image" title="Open image"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"><a class="brand" href="https://luci0n.github.io/crowpsx/" target="_blank" rel="noopener">CrowBite</a></div><div class="titleblock"><h1>Texture</h1><span class="version">2.5.1</span></div><div class="header-right"><details class="menu" id="options"><summary aria-label="More options" title="More options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></summary><div class="menu-content"><h2>Texture settings</h2><div class="menu-row"><label for="sample">Sample</label><select id="sample" aria-label="Sample texture"><option value="">Samples</option><option value="brick">Brick</option><option value="concrete">Concrete</option><option value="metal">Metal</option><option value="wood">Wood</option></select></div><div class="menu-row"><label for="presetSelect">Preset</label><select id="presetSelect" aria-label="Preset"><option value="subtle">Subtle</option><option value="classic" selected>Classic</option><option value="harsh">Harsh</option><option value="">Custom</option></select></div><div class="menu-row"><label for="zoom">Zoom</label><select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option></select></div><button id="reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span></button><div class="menu-links"><strong>CrowPSX for Unity</strong><a href="https://assetstore.unity.com/packages/vfx/shaders/crowpsx-retro-rendering-shader-suite-395934" target="_blank" rel="noopener">Unity Asset Store <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://www.fab.com/listings/6b51db7e-d3c2-43a4-b55e-5afc7240f7ad" target="_blank" rel="noopener">Fab <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://luci0n.github.io/crowpsx/guides/psx-post-processing-vs-material-shaders/" target="_blank" rel="noopener">Rendering notes <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div></div></details><button class="head-export" id="export" type="button" aria-label="Export PNG" title="Export PNG"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Export</span></button></div></header>
 <main class="shell">
 <p class="error" id="error" role="alert"></p>
 <div class="workbench">
@@ -385,7 +385,7 @@ $("exportPalette").addEventListener("click",()=>{let lines=["GIMP Palette","Name
 /* Seeded, periodic procedural material generator. No external assets. */
 const materials={
  brick:{label:"Brick wall",base:"#a56b50",alt:"#754c36",joint:"#514b40",cols:4,rows:8,gap:9,wear:38,grain:28},
- wood:{label:"Wood planks",base:"#98704b",alt:"#65452c",joint:"#362c23",cols:5,rows:2,gap:5,wear:45,grain:42},
+ wood:{label:"Wood planks",base:"#a77e54",alt:"#795234",joint:"#413125",cols:6,rows:1,gap:2,wear:36,grain:58},
  panel:{label:"Wall panels",base:"#727f77",alt:"#59635d",joint:"#303632",cols:3,rows:3,gap:4,wear:18,grain:14},
  metal:{label:"Metal plates",base:"#848e98",alt:"#515960",joint:"#303438",cols:4,rows:4,gap:4,wear:30,grain:34},
  concrete:{label:"Concrete",base:"#96928a",alt:"#68675e",joint:"#56534b",cols:2,rows:2,gap:0,wear:38,grain:44},
@@ -440,7 +440,7 @@ function detailDefaults(type){return materialDetails[type].map(p=>p[1]);}
 function blendChannel(src,c,mode,alpha){src=clamp(src,0,255);c=clamp(c,0,255);let out=mode==="multiply"?src*c/255:mode==="screen"?255-(255-src)*(255-c)/255:mode==="overlay"?(src<128?2*src*c/255:255-2*(255-src)*(255-c)/255):mode==="add"?Math.min(255,src+c):mode==="softlight"?(1-2*c/255)*src*src/255+2*c*src/255:mode==="subtract"?Math.max(0,src-c):c;return mix(src,out,clamp(alpha,0,1));}
 function makeProcedural(g,W=512,surface=null){
  const rgba=new Uint8ClampedArray(W*W*4),base=hexRGB(g.base),alt=hexRGB(g.alt),joint=hexRGB(g.joint),seed=g.seed,wear=g.wear/100,grain=g.grain/100,T=g.type,params=g.detail||detailDefaults(T),[p1,p2,p3,p4]=params.map(v=>v/100);
- const rows=(["brick","cobble","roof","checker","stone","wood"].includes(T))?Math.max(2,2*Math.round(g.rows/2)):g.rows,cols=T==="checker"?Math.max(2,2*Math.round(g.cols/2)):g.cols;
+ const rows=(["brick","cobble","roof","checker","stone"].includes(T))?Math.max(2,2*Math.round(g.rows/2)):g.rows,cols=T==="checker"?Math.max(2,2*Math.round(g.cols/2)):g.cols;
  const patterned=!["concrete","asphalt","road","dirt","grass","flat"].includes(T),gap=g.gap/200;
  const field=(k,nx,ny=nx)=>periodicField(seed+k,nx,ny);
  const broad=field(1,4),cloud=field(2,9),mid=field(3,27),fine=field(4,83),micro=field(5,Math.min(256,Math.max(72,W>>1))),warpX=field(6,12),warpY=field(7,12),vertical=field(8,24,5),horizontal=field(9,5,33),grainField=field(10,136,8),brush=field(11,8,180);
@@ -461,28 +461,37 @@ function makeProcedural(g,W=512,surface=null){
    // cell indices prevent the geometry from jumping at either texture boundary.
    const edgeWarp=irregular*(T==="wood"?.012:T==="metal"||T==="panel"?.006:.030);
    const pu=u+wx*edgeWarp+(f-.5)*edgeWarp*.13,pv=v+wy*edgeWarp+(f-.5)*edgeWarp*.11;
-   const py=pv*rows,rawRow=Math.floor(py),row=mod(rawRow,rows),stagger=T==="brick"?p1: ["cobble","stone","roof","wood"].includes(T)?.5:0,px=pu*cols+(row%2)*stagger,ix=mod(Math.floor(px),cols),fx=frac(px),fy=frac(py),cell=hash2(ix,row,seed+9),cell2=hash2(ix,row,seed+10);
+   // Wood uses fixed long columns. End joints are independently staggered per board,
+   // rather than offsetting whole rows like brick. One segment means no end seams.
+   const woodCol=mod(Math.floor(pu*cols),cols),woodOffset=T==="wood"&&rows>1?hash2(woodCol,0,seed+38):0;
+   const py=pv*rows+woodOffset,rawRow=Math.floor(py),row=mod(rawRow,rows),stagger=T==="brick"?p1:["cobble","stone","roof"].includes(T)?.5:0,px=pu*cols+(row%2)*stagger,ix=mod(Math.floor(px),cols),fx=frac(px),fy=frac(py),cell=hash2(ix,row,seed+9),cell2=hash2(ix,row,seed+10);
    let ex=Math.min(fx,1-fx),ey=Math.min(fy,1-fy),edge=Math.min(ex,ey);
    let chip=(f-.5)*.042*irregular+Math.max(0,a-.62)*.18*irregular;
    if(T==="cobble"||T==="stone"){const radius=T==="cobble"?.04+p1*.29:.025+p1*.11;if(ex<radius&&ey<radius)edge=Math.min(edge,radius-Math.hypot(radius-ex,radius-ey));}
-   if(T==="wood")edge=Math.min(ex,ey*.63);
+   if(T==="wood"){ey=rows===1?1:ey*cols/rows;edge=Math.min(ex,ey);chip=(f-.5)*.008*p3+Math.max(0,a-.78)*.021*p3;}
    edge-=chip;
-   const bevel=T==="tile"||T==="checker"?mix(.012,.10,p2):T==="panel"?mix(.01,.09,p2):T==="stone"?mix(.025,.13,p3):T==="cobble"?mix(.02,.12,p3):Math.max(.018,gap*.65);
-   mask=gap>0?1-smoothstep(Math.max(0,gap*.60),gap+.013+bevel*.28,edge):0;
+   const bevel=T==="wood"?.008+gap*.23:T==="tile"||T==="checker"?mix(.012,.10,p2):T==="panel"?mix(.01,.09,p2):T==="stone"?mix(.025,.13,p3):T==="cobble"?mix(.02,.12,p3):Math.max(.018,gap*.65);
+   mask=gap>0?1-smoothstep(Math.max(0,gap*.60),gap+(T==="wood"?.006:.013)+bevel*.28,edge):0;
    const near=1-smoothstep(gap*.8,gap+bevel*1.65,edge),normal=ex<ey?(fx<.5?1:-1):(fy<.5?1:-1);
-   relief=near*(normal>0?15:-26)*(1-mask)*(T==="stone"||T==="cobble"?1.0:.8);
+   relief=near*(normal>0?15:-26)*(1-mask)*(T==="wood"?.3:T==="stone"||T==="cobble"?1.0:.8);
    const tone=T==="checker"?(ix+row)%2:clamp(.16+(cell-.28)*.52+fb*.34*wear,0,1);
    t=tone;
    switch(T){
     case "brick":
      t=clamp(.16+cell*p4*.78+fb*.54,0,1);detail=tex*(22+grain*32)-pit*(14+p3*44)+flake*p3*9;relief*=.8+p2*.4;shade-=(1-smoothstep(gap,gap+.045,edge))*stain*13*wear;break;
     case "wood":{
-     const k=knots(u,v),knotMask=smoothstep(.65,.88,k)*p2,knotDist=Math.hypot((fx-cell*.6-.16)*1.6,(fy-cell2*.6-.2)*.7);
-     const rings=Math.sin(2*Math.PI*((u*cols*(7+p1*29))+(grainField(u,v)-.5)*1.45+p2*Math.sin(knotDist*25)*knotMask+(vertical(u,v)-.5)*1.4));
-     const ringHard=Math.pow((rings+1)*.5,4);
-     detail=(grainField(u,v)-.5)*36+ringHard*(-8-p4*24)+tex*18;
-     detail-=smoothstep(.76,.92,grainField(u,v))*p3*30;detail-=Math.exp(-knotDist*22)*p2*62;
-     t=clamp(.13+cell*.67+fb*.36+ringHard*.10*p4,0,1);break;}
+     // Longitudinal grain follows each ply, with eccentric growth lines, fine
+     // open pores and occasional spindle-shaped knots that bend the fibres.
+     const knotX=.19+.62*hash2(ix,row,seed+33),knotY=.18+.64*hash2(ix,row,seed+34),hasKnot=hash2(ix,row,seed+35)<p2*.92;
+     const dy0=fy-knotY,dy=(rows===1?mod(dy0+.5,1)-.5:dy0)*cols/rows,dx=fx-knotX,knotRadius=Math.hypot(dx*1.2,dy*.44);
+     const knotBend=hasKnot?Math.sign(dx)*.19*Math.exp(-knotRadius*knotRadius*19):0;
+     const flow=fx+(vertical(u,v)-.5)*.12+(grainField(u,v)-.5)*.018+knotBend;
+     const frequency=3+p1*9,phase=flow*frequency*2*Math.PI+cell2*6.283;
+     const rings=Math.sin(phase+Math.sin(phase*.43+(vertical(u,v)-.5)*2)*.65),fineLines=grainField(u+Math.sin(2*Math.PI*v+cell2*6.283)*.0025,v);
+     const ringDark=Math.pow((rings+1)*.5,5),fiber=smoothstep(.60,.88,fineLines),split=smoothstep(.80,.97,fineLines)*smoothstep(.48,.73,knots(u,v));
+     detail=(fineLines-.5)*(26+grain*28)-ringDark*(5+p4*19)-fiber*grain*14+tex*9-split*p3*34;
+     if(hasKnot)detail-=Math.exp(-knotRadius*knotRadius*75)*p2*58+Math.pow((Math.sin(knotRadius*43)+1)*.5,6)*Math.exp(-knotRadius*knotRadius*13)*p2*15;
+     t=clamp(.13+cell*.62+(vertical(u,v)-.5)*.15+fb*.17+ringDark*.12*p4,0,1);break;}
     case "metal":{
      detail=(brush(u,v)-.5)*p1*42+tex*17+(a-.5)*p4*28;
      const rx=Math.min(Math.abs(fx-.105),Math.abs(fx-.895)),ry=Math.min(Math.abs(fy-.105),Math.abs(fy-.895)),rr=Math.hypot(rx,ry),rivet=.012+p2*.038;
@@ -575,7 +584,9 @@ function updateGenControls(){
  for(const key of ["base","alt","joint","cols","rows","gap","wear","grain"]){const el=$("gen"+key);el.value=gen[key];const out=$("gen"+key+"Out");if(out)out.textContent=gen[key]+(["cols","rows"].includes(key)?"":"%");}
  const flat=["concrete","asphalt","road","dirt","grass","flat"].includes(gen.type);
  $("gencols").closest(".field").hidden=flat;$("genrows").closest(".field").hidden=flat&&gen.type!=="road";$("gengap").closest(".field").hidden=flat;$("genjoint").closest("label").hidden=flat&&gen.type!=="grass";
- $("genPatternHint").textContent=flat?"Finish the surface in Detail.":gen.type==="checker"||["brick","cobble","roof","stone","wood"].includes(gen.type)?"Even repeats preserve the pattern when tiled.":"Adjust the repeating pattern.";
+ document.querySelector('label[for="gencols"]').textContent=gen.type==="wood"?"Plank count":"Columns";
+ document.querySelector('label[for="genrows"]').textContent=gen.type==="wood"?"Segments": "Rows";
+ $("genPatternHint").textContent=gen.type==="wood"?"1 = continuous boards. Increase segments for staggered floorboards.":flat?"Finish the surface in Detail.":gen.type==="checker"||["brick","cobble","roof","stone"].includes(gen.type)?"Even repeats preserve the pattern when tiled.":"Adjust the repeating pattern.";
  $("genResume").hidden=genActive;materialDetailsUI();refreshLayers();
 }
 function eyeIcon(enabled){return enabled?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M3 12s3.6-6 9-6c5.4 0 9 6 9 6a20 20 0 0 1-2.6 3.1M6.7 16.7c1.5.9 3.3 1.3 5.3 1.3"/><path d="M9.4 9.4a3.7 3.7 0 0 0 5.2 5.2"/></svg>';}
