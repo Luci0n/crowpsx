@@ -27,7 +27,7 @@ See the [shader reference](https://luci0n.github.io/crowpsx/docs/surface-shaders
 
 ## Free tools for retro game developers
 
-[PSX texture converter](https://luci0n.github.io/crowpsx/tools/psx-texture-converter/) — reduce image resolution, change color depth and Bayer dithering, preview repeating tiles, and export PNGs directly in your browser. No CrowPSX purchase required.
+[CrowTex — Retro Material Studio](https://luci0n.github.io/crowpsx/tools/psx-texture-converter/) — free PSX texture generation and conversion, editable material layers, dithering, normal, roughness and height maps, and interactive 3D previews. No CrowPSX purchase required.
 
 ## Where should I start?
 
